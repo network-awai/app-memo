@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for network-awai/app-notes
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology network.awai.appnotes.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "network-awai/app-notes")
+  (:iri-base "https://itonami.cloud/ns/app-notes#")
+
+  (class :app-notes/NoteRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:app-notes/DomainGovernedArtifact])
+    (:primary-key :app-notes/entityId)
+    (:required [:app-notes/entityId :app-notes/body :app-notes/derivedTitle :app-notes/isPinned])
+    (:invariant "derivedTitle == firstNonBlankLine(body)")
+    (:meaning "Enforces that a note's title is always derived from the first non-blank line of the body and never stored independently."))
+
+  (class :app-notes/NotePin
+    (:extends [:kotoba/Resource])
+    (:implements [:app-notes/DomainGovernedArtifact])
+    (:primary-key :app-notes/entityId)
+    (:required [:app-notes/entityId :app-notes/noteEntityId :app-notes/pinnedAt :app-notes/isActive])
+    (:invariant "sortOrder is independent of isPinned")
+    (:meaning "Ensures pinning is a view-layer decision and never baked into the sort comparator."))
+
+  (class :app-notes/ModelProvenance
+    (:extends [:kotoba/Resource])
+    (:implements [:app-notes/DomainGovernedArtifact])
+    (:primary-key :app-notes/entityId)
+    (:required [:app-notes/entityId :app-notes/sourceCommitSha :app-notes/buildTimestamp :app-notes/publicationStatus :app-notes/isVerified])
+    (:invariant "count(notes) >= 0")
+    (:meaning "Treats an empty note store as a valid initial state rather than an error condition."))
+
+  (class :app-notes/CatalogEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:app-notes/DomainGovernedArtifact])
+    (:primary-key :app-notes/entityId)
+    (:required [:app-notes/entityId :app-notes/blueprintId :app-notes/blueprintName :app-notes/isicRev5Code :app-notes/domainSlug])
+    (:invariant "fs/app-data ⊄ userFilesystem")
+    (:meaning "Guarantees that fs/app-data is the app's private store and never grants access to the user's filesystem or Documents."))
+
+  (class :app-notes/DependencyFloor
+    (:extends [:kotoba/Resource])
+    (:implements [:app-notes/DomainGovernedArtifact])
+    (:primary-key :app-notes/entityId)
+    (:required [:app-notes/entityId :app-notes/artifactId :app-notes/pinnedSha :app-notes/depRoot :app-notes/isEnforced])
+    (:invariant "∀ dep ∈ deps.edn : dep.pinnedSha ≠ null")
+    (:meaning "Requires every dependency to have an explicit SHA floor to prevent silent version drift."))
+
+  (class :app-notes/TestSuite
+    (:extends [:kotoba/Resource])
+    (:implements [:app-notes/DomainGovernedArtifact])
+    (:primary-key :app-notes/entityId)
+    (:required [:app-notes/entityId :app-notes/suiteName :app-notes/testFilePath :app-notes/lastRunAt :app-notes/isPassing])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A kotoba.test-compatible test suite covering model parity and unit tests for the notes application."))
+
+  (relation :app-notes/noteHasPin
+    (:from :app-notes/NoteRecord)
+    (:to :app-notes/NotePin)
+    (:foreign-key :app-notes/entityId))
+
+  (relation :app-notes/catalogEntryCoversApp
+    (:from :app-notes/CatalogEntry)
+    (:to :app-notes/NoteRecord)
+    (:foreign-key :app-notes/entityId))
+
+  (relation :app-notes/modelProvenanceForSuite
+    (:from :app-notes/ModelProvenance)
+    (:to :app-notes/TestSuite)
+    (:foreign-key :app-notes/entityId))
+
+  (relation :app-notes/dependencyFloorGuardsSuite
+    (:from :app-notes/DependencyFloor)
+    (:to :app-notes/TestSuite)
+    (:foreign-key :app-notes/entityId))
+
+  (relation :app-notes/catalogEntryListsFloor
+    (:from :app-notes/CatalogEntry)
+    (:to :app-notes/DependencyFloor)
+    (:foreign-key :app-notes/entityId))
+
+  (action :app-notes/create-note
+    (:target :app-notes/NoteRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new note record in the app's private fs/app-data store, deriving the title from the first non-blank line of the body."))
+
+  (action :app-notes/toggle-pin
+    (:target :app-notes/NotePin)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates or removes a pin on a note. Pinning is a view decision, not a sort decision."))
+
+  (action :app-notes/publish-model-provenance
+    (:target :app-notes/ModelProvenance)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a WASM model build as published, recording the source commit SHA and build timestamp."))
+
+  (action :app-notes/register-catalog-entry
+    (:target :app-notes/CatalogEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers or updates a blueprint entry in the shared catalog kernel with ISIC Rev.5 classification."))
+
+  (action :app-notes/enforce-dependency-floor
+    (:target :app-notes/DependencyFloor)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Pins or updates an explicit dependency floor to prevent silent version drift from sibling repositories."))
+
+  (action :app-notes/run-test-suite
+    (:target :app-notes/TestSuite)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Executes a kotoba.test-compatible test suite and records the pass/fail status and timestamp."))
+
+)
