@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.network-awai-app-notes-v1",
+  "ontologyApiName": "networkAwaiAppNotes",
+  "ontologySha256": "450bebd95f19ae372188c33fa1e55487a818cd47a187aa40639a23539517193d",
+  "ontologyMetadataSha256": "a73acc0a619a6023ddcd5b39661d351f99a02329e14ad649191d80c7879436a8",
+  "sdkTreeSha256": "8f09127b29b46785de702e9214d35f55cc13b28617b0c413aa1c947c87b82736",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "efff3f96d4c51670f8f4cfe8688558a1017c4d187cc4ae0214a8e426c00d52eb"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "4e530f2ebf816aef6a687cb9f1bc3e5a8acb4b25ba844ee94ccb1c586980dcf7"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "92e4bbdb3567df96ce7b65d71f3014bc3b89f2e984e72012a85d50a87a1f176c"
+    },
+    {
+      "path": "sdk/ontology/actions/createNote.ts",
+      "sha256": "dc3d772f01a3ee83496e9696ada75019103639b864388d676b920162a8340e53"
+    },
+    {
+      "path": "sdk/ontology/actions/enforceDependencyFloor.ts",
+      "sha256": "fca86e663a5de7e9d10d0d6973cdede644de9a22eb9abd2a114e9f37cd7cbbb7"
+    },
+    {
+      "path": "sdk/ontology/actions/publishModelProvenance.ts",
+      "sha256": "5ebdc7570a61dd5c09fd6f2667c0b71a3b8c3447f02330e6d1bbb9afb782ecd6"
+    },
+    {
+      "path": "sdk/ontology/actions/registerCatalogEntry.ts",
+      "sha256": "b2e7b1b704b03b13299a42ed6cc19c663c2233947c96a23b9238b3d97423de79"
+    },
+    {
+      "path": "sdk/ontology/actions/runTestSuite.ts",
+      "sha256": "a0ea9fd75f822c7aa3ca18b6c3385d32b61bf0694264cb54933a2b4928323b8e"
+    },
+    {
+      "path": "sdk/ontology/actions/togglePin.ts",
+      "sha256": "7c0862caa8896ed14c0989752d6a6898c3e3facda72dd167e73eba3af8e6b5fb"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "c10bed17a0e1613633ad3568ee10ed43552de3c94c94f443946d027e1628d464"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "8b4f4f0aeb570b06c12c1c623d06675abefe5e00d6236c411e3c31412645365d"
+    },
+    {
+      "path": "sdk/ontology/objects/CatalogEntry.ts",
+      "sha256": "e171aa1ca463f9b7e0fc04ddae8bba81e010dfb27647fdbf88446c7ddf37afb4"
+    },
+    {
+      "path": "sdk/ontology/objects/DependencyFloor.ts",
+      "sha256": "af78ae6ebe27b8cbef4815905c0e7eb9d1c6dc027b45a34405b6c4ab63add065"
+    },
+    {
+      "path": "sdk/ontology/objects/ModelProvenance.ts",
+      "sha256": "a664a0cf0c78b817aeaa18fb989f19753b65fcff381cc807f75c60b9b74c9e86"
+    },
+    {
+      "path": "sdk/ontology/objects/NotePin.ts",
+      "sha256": "154e460de5859eb9d9702fee1597d374bd4194a67c30257ba0d0042f3aa1c975"
+    },
+    {
+      "path": "sdk/ontology/objects/NoteRecord.ts",
+      "sha256": "47733cc403367d49f3a520682749afe97a3a6dcc5b47b1f179c0ed6f8f789368"
+    },
+    {
+      "path": "sdk/ontology/objects/TestSuite.ts",
+      "sha256": "35f0f72e87bf85da0443e5e982d9656ea93a0f8c1a3d54323510eacf1cb2c7de"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
