@@ -1,10 +1,10 @@
 {
   "ontologyRid": "ri.ontology.main.ontology.network-awai-app-memo-v1",
   "ontologyApiName": "networkAwaiAppMemo",
-  "ontologySha256": "5feb56b3ad426cc1197e2563165c5fe60be9d840f4751426f75afc6d967903e1",
-  "ontologyMetadataSha256": "2aadf9debbc33b0c23cb183afd0f5ac2967a348d06879c0b7f9e57e6b201cd6e",
-  "sdkTreeSha256": "c3ff5a6fd849ce86a7df9042d848c0278801de4140ad0c5969e242bb42e60afe",
-  "fileCount": 20,
+  "ontologySha256": "b92446908b5af5d92c9e2bc2012ec0f7559f46131156a91572482c62ae3e5f30",
+  "ontologyMetadataSha256": "9b1d2d7e9fcb7500ae6e06ccd424456d66ec38acf1da58dc135153260763aedc",
+  "sdkTreeSha256": "1cdef123887e29882726aeb25da3f125ee0f2926ae6eed0f267843f882f57f7f",
+  "fileCount": 46,
   "files": [
     {
       "path": "sdk/OntologyMetadata.ts",
@@ -12,35 +12,127 @@
     },
     {
       "path": "sdk/index.ts",
-      "sha256": "4e530f2ebf816aef6a687cb9f1bc3e5a8acb4b25ba844ee94ccb1c586980dcf7"
+      "sha256": "fc963493c9cc53eaef44b6b3b339e97fa8c157944299e32a99e5c7d9b189ffe9"
     },
     {
       "path": "sdk/ontology/actions.ts",
-      "sha256": "92e4bbdb3567df96ce7b65d71f3014bc3b89f2e984e72012a85d50a87a1f176c"
+      "sha256": "5bea677adc3b64f7fe49c9103bee103990a64b86063bf1ca09d06309e2760e14"
+    },
+    {
+      "path": "sdk/ontology/actions/addChecklistItem.ts",
+      "sha256": "f8012108c57f7ea83177f01828a95cb7d80a56bd1a385ce628ae50524ef50fa9"
+    },
+    {
+      "path": "sdk/ontology/actions/addNoteLabel.ts",
+      "sha256": "a0d588d0a8b229ae56f9da784baf2074280e03145bb2793e8884b9243086f98f"
+    },
+    {
+      "path": "sdk/ontology/actions/archiveNote.ts",
+      "sha256": "236758de31d100b6d43acad2c7469c4dd3f27d94db568a69ff22eed5cba9a14e"
+    },
+    {
+      "path": "sdk/ontology/actions/checkChecklistItem.ts",
+      "sha256": "0fed52b735a203a3fa9573b00330fd639f0dca3a18334e3cff1f9f227e347d22"
+    },
+    {
+      "path": "sdk/ontology/actions/createChecklist.ts",
+      "sha256": "0c43fc1b6a945ae7721a42e40edfcbfd7ba1104d31aa937d787e0af68f6b38ec"
+    },
+    {
+      "path": "sdk/ontology/actions/createLabel.ts",
+      "sha256": "c35ad33cabc092a81d5a3c5d9e5fbb2e62c1af117df5e66ff3ac609e1d9cc1c7"
     },
     {
       "path": "sdk/ontology/actions/createNote.ts",
-      "sha256": "dc3d772f01a3ee83496e9696ada75019103639b864388d676b920162a8340e53"
+      "sha256": "b685088341ebe58b5a03aca3ce66d4c4df60d2fdec1c4e314570068e7a98c2ca"
     },
     {
-      "path": "sdk/ontology/actions/enforceDependencyFloor.ts",
-      "sha256": "fca86e663a5de7e9d10d0d6973cdede644de9a22eb9abd2a114e9f37cd7cbbb7"
+      "path": "sdk/ontology/actions/deleteChecklist.ts",
+      "sha256": "5d92a69747927f25b67c4033b189a85cd154e134d798b6cc828b23536534f2ed"
     },
     {
-      "path": "sdk/ontology/actions/publishModelProvenance.ts",
-      "sha256": "5ebdc7570a61dd5c09fd6f2667c0b71a3b8c3447f02330e6d1bbb9afb782ecd6"
+      "path": "sdk/ontology/actions/deleteChecklistItem.ts",
+      "sha256": "802b1d0ef459a9eb8c27239acd2fe1e85080e903d62d35eea5e3b3e2dc41baec"
     },
     {
-      "path": "sdk/ontology/actions/registerCatalogEntry.ts",
-      "sha256": "b2e7b1b704b03b13299a42ed6cc19c663c2233947c96a23b9238b3d97423de79"
+      "path": "sdk/ontology/actions/deleteLabel.ts",
+      "sha256": "f273190632c9e76fa0a9b838babd25b14236af7f21a1e34d303a8a698b9ff13d"
     },
     {
-      "path": "sdk/ontology/actions/runTestSuite.ts",
-      "sha256": "a0ea9fd75f822c7aa3ca18b6c3385d32b61bf0694264cb54933a2b4928323b8e"
+      "path": "sdk/ontology/actions/deleteNoteForever.ts",
+      "sha256": "d41063bdda64f43842dcda44d7385fc85961824cc9a08561235f4defca8dba21"
     },
     {
-      "path": "sdk/ontology/actions/togglePin.ts",
-      "sha256": "7c0862caa8896ed14c0989752d6a6898c3e3facda72dd167e73eba3af8e6b5fb"
+      "path": "sdk/ontology/actions/deleteNoteShare.ts",
+      "sha256": "f57c6aa3d667a579c558bea59cdba994379d544fb8ebf51fd22535b9fbe88bf5"
+    },
+    {
+      "path": "sdk/ontology/actions/deleteReminder.ts",
+      "sha256": "557a80119077765049ff956f4c3291b11d951e779882cc4bef971ceb0b517f67"
+    },
+    {
+      "path": "sdk/ontology/actions/dismissReminder.ts",
+      "sha256": "95622f597f1a2c988dfdb57b3a9fbf195506413a46c61a56b5bcd1a654581731"
+    },
+    {
+      "path": "sdk/ontology/actions/pinNote.ts",
+      "sha256": "216ec97f309c3377f3da523897729a1fa7e7a218af8331f329f2c34b14681131"
+    },
+    {
+      "path": "sdk/ontology/actions/removeNoteLabel.ts",
+      "sha256": "02b63556b35d5d38dd5acdc6bbd8c77a6318bb53f4fce65eabc9bac1fd6b04cb"
+    },
+    {
+      "path": "sdk/ontology/actions/renameLabel.ts",
+      "sha256": "07149c20bc39469c6fa7bb73307499b3f131298b3bed17204bf5c947909f5b50"
+    },
+    {
+      "path": "sdk/ontology/actions/restoreNote.ts",
+      "sha256": "85956b0a99b3bd4333221dd908cfb6b15a407171b113ef185d7af2584a4a21cd"
+    },
+    {
+      "path": "sdk/ontology/actions/revokeNoteShare.ts",
+      "sha256": "42c189ec4f0c9033a7876c5e787dbc60e9a62d2c9a747868c03f060d4e7e15b3"
+    },
+    {
+      "path": "sdk/ontology/actions/setNoteColor.ts",
+      "sha256": "8675c42f038d4adf73e9c4cd747af709458480b332c3d48c4107e7130d5f47ad"
+    },
+    {
+      "path": "sdk/ontology/actions/setReminder.ts",
+      "sha256": "f8e8a28cb4a0704750ca6335b80c0c73923a9d5de7afa0722621be5f06a43417"
+    },
+    {
+      "path": "sdk/ontology/actions/shareNote.ts",
+      "sha256": "fc81cef1fcdb0ef9c38412a4bfa826320bb22d08f71db8b36d81671a8249e2e5"
+    },
+    {
+      "path": "sdk/ontology/actions/trashNote.ts",
+      "sha256": "581ce9f2f6c8e1a668fee692805a8a622db5d9c73763068d7f3c4a4e45d25aa1"
+    },
+    {
+      "path": "sdk/ontology/actions/unarchiveNote.ts",
+      "sha256": "4247ddfc6d07045953f778cb2f971694098c19de398323403b062c7753885920"
+    },
+    {
+      "path": "sdk/ontology/actions/unpinNote.ts",
+      "sha256": "11d5626c8771a0f21e536f063d613fb0c2cce6aa77bdb4901432173aa293ec17"
+    },
+    {
+      "path": "sdk/ontology/actions/updateChecklist.ts",
+      "sha256": "833f8c1bf1ff959a3f700f667cae67da016ffaaa84ef48f5a381463a70d61cbc"
+    },
+    {
+      "path": "sdk/ontology/actions/updateChecklistItem.ts",
+      "sha256": "c5603124d5eaa5f568f74647500c87cdbeba2e1588562b54d176092858492d70"
+    },
+    {
+      "path": "sdk/ontology/actions/updateNote.ts",
+      "sha256": "f0a0821784d8890f6506e296aa348bbe87acff3fc7a8e39f4e4f33d656c07ffe"
+    },
+    {
+      "path": "sdk/ontology/actions/updateReminder.ts",
+      "sha256": "447854d024ccb0440ed274b6712f6a88e2da3ce6d3b10670120b0ccab1b99e78"
     },
     {
       "path": "sdk/ontology/agents.ts",
@@ -48,39 +140,51 @@
     },
     {
       "path": "sdk/ontology/interfaces.ts",
-      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
-    },
-    {
-      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
-      "sha256": "c58e2b475c6c0afd442780a652804af9d6ead1d2d75c0e7c6a5e73e2dcc6c3e2"
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
     },
     {
       "path": "sdk/ontology/objects.ts",
-      "sha256": "8b4f4f0aeb570b06c12c1c623d06675abefe5e00d6236c411e3c31412645365d"
+      "sha256": "1a61c7124ac2c7be7364fcd9d2ac6fc9d9e59cfd47ce794ab6dc0bb838dd1033"
     },
     {
-      "path": "sdk/ontology/objects/CatalogEntry.ts",
-      "sha256": "e171aa1ca463f9b7e0fc04ddae8bba81e010dfb27647fdbf88446c7ddf37afb4"
+      "path": "sdk/ontology/objects/CalendarEvent.ts",
+      "sha256": "a77f24b13cec9ad2132964a9b6d29ec95294b9664938051339738b7da513e4dc"
     },
     {
-      "path": "sdk/ontology/objects/DependencyFloor.ts",
-      "sha256": "af78ae6ebe27b8cbef4815905c0e7eb9d1c6dc027b45a34405b6c4ab63add065"
+      "path": "sdk/ontology/objects/Checklist.ts",
+      "sha256": "20d940929df83ddcfa4e912f91940934e54a8359c42693057d83aa384d40074d"
     },
     {
-      "path": "sdk/ontology/objects/ModelProvenance.ts",
-      "sha256": "a664a0cf0c78b817aeaa18fb989f19753b65fcff381cc807f75c60b9b74c9e86"
+      "path": "sdk/ontology/objects/ChecklistItem.ts",
+      "sha256": "85dfc83b8889d952cad1d84d16526ea6a04f79fbd9c50742b8c705657b212b9e"
+    },
+    {
+      "path": "sdk/ontology/objects/Label.ts",
+      "sha256": "8c1ef02a087811b0acd36dcd304b358919220f9aa4a53eda4b889248f13ffb1f"
+    },
+    {
+      "path": "sdk/ontology/objects/NoteLabel.ts",
+      "sha256": "860c605d9b13030282bc40731efe1270435b2c84415c4dfb6ce31dab13adf86e"
     },
     {
       "path": "sdk/ontology/objects/NotePin.ts",
-      "sha256": "154e460de5859eb9d9702fee1597d374bd4194a67c30257ba0d0042f3aa1c975"
+      "sha256": "c3f696740d83a5fa8e446ca96f642e0c15bb00cba89246ea2ba31f84840d6e65"
     },
     {
       "path": "sdk/ontology/objects/NoteRecord.ts",
-      "sha256": "47733cc403367d49f3a520682749afe97a3a6dcc5b47b1f179c0ed6f8f789368"
+      "sha256": "e37e6a511e36365f4fa1a31c40cd691daeb601e424e70e668ab79aa3725c261e"
     },
     {
-      "path": "sdk/ontology/objects/TestSuite.ts",
-      "sha256": "35f0f72e87bf85da0443e5e982d9656ea93a0f8c1a3d54323510eacf1cb2c7de"
+      "path": "sdk/ontology/objects/NoteShare.ts",
+      "sha256": "70ff9e4fb9503ff5a036ea823d6865dc4fd69852849e6565632ebf580c26c497"
+    },
+    {
+      "path": "sdk/ontology/objects/Person.ts",
+      "sha256": "1a260fb0720ab46368e914224b4934f0fdf02e21770655af14bc520da0950683"
+    },
+    {
+      "path": "sdk/ontology/objects/Reminder.ts",
+      "sha256": "f8a1bf59e6ff5a2efd21b7efba7073a806ab6f79e2bc485ecc5e410d9194d583"
     },
     {
       "path": "sdk/ontology/queries.ts",

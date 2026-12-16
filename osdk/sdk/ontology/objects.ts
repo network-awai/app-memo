@@ -1,6 +1,10 @@
-export { CatalogEntry } from './objects/CatalogEntry.js';
-export { DependencyFloor } from './objects/DependencyFloor.js';
-export { ModelProvenance } from './objects/ModelProvenance.js';
+export { CalendarEvent } from './objects/CalendarEvent.js';
+export { Checklist } from './objects/Checklist.js';
+export { ChecklistItem } from './objects/ChecklistItem.js';
+export { Label } from './objects/Label.js';
+export { NoteLabel } from './objects/NoteLabel.js';
 export { NotePin } from './objects/NotePin.js';
 export { NoteRecord } from './objects/NoteRecord.js';
-export { TestSuite } from './objects/TestSuite.js';
+export { NoteShare } from './objects/NoteShare.js';
+export { Person } from './objects/Person.js';
+export { Reminder } from './objects/Reminder.js';

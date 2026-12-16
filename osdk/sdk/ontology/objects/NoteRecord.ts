@@ -2,7 +2,10 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { NotePin } from './NotePin.js';
-import type { CatalogEntry } from './CatalogEntry.js';
+import type { NoteLabel } from './NoteLabel.js';
+import type { Checklist } from './Checklist.js';
+import type { Reminder } from './Reminder.js';
+import type { NoteShare } from './NoteShare.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,29 +21,45 @@ import type {
 
 export namespace NoteRecord {
   export type PropertyKeys =
+    | 'archivedAt'
     | 'body'
+    | 'color'
     | 'createdAt'
     | 'derivedTitle'
-    | 'egressPermitted'
-    | 'entityId'
-    | 'executionMode'
-    | 'governanceStatus'
-    | 'isPinned'
-    | 'updatedAt'
-    | 'validationDigest';
+    | 'kind'
+    | 'noteId'
+    | 'ownerHandle'
+    | 'state'
+    | 'trashedAt'
+    | 'updatedAt';
 
   export interface Links {
-    readonly catalogEntry: $SingleLinkAccessor<CatalogEntry>;
+    readonly checklists: Checklist.ObjectSet;
+    readonly labels: NoteLabel.ObjectSet;
     readonly pins: NotePin.ObjectSet;
+    readonly reminders: Reminder.ObjectSet;
+    readonly shares: NoteShare.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'ArchivedAt'
+     */
+    readonly archivedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'Body'
      */
     readonly body: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Color'
+     */
+    readonly color: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,45 +75,39 @@ export namespace NoteRecord {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'Kind'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly kind: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'NoteId'
      */
-    readonly entityId: $PropType['string'];
+    readonly noteId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ExecutionMode'
+     *   display name: 'OwnerHandle'
      */
-    readonly executionMode: $PropType['string'] | undefined;
+    readonly ownerHandle: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'GovernanceStatus'
+     *   display name: 'State'
      */
-    readonly governanceStatus: $PropType['string'] | undefined;
+    readonly state: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsPinned'
+     *   display name: 'TrashedAt'
      */
-    readonly isPinned: $PropType['boolean'] | undefined;
+    readonly trashedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'UpdatedAt'
      */
     readonly updatedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ValidationDigest'
-     */
-    readonly validationDigest: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -116,16 +129,16 @@ export interface NoteRecord extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'NoteRecord';
-  primaryKeyApiName: 'entityId';
+  primaryKeyApiName: 'noteId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: NoteRecord.ObjectSet;
     props: NoteRecord.Props;
     linksType: NoteRecord.Links;
     strictProps: NoteRecord.StrictProps;
-    requiredProps: 'entityId';
+    requiredProps: 'noteId';
     apiName: 'NoteRecord';
-    description: "A single note stored in the app's private fs/app-data store. Title is derived from the first non-blank line of the body, never stored separately.";
+    description: 'A note. Text or checklist, with a color, and in one of three places: active, archive or trash. Its title is derived from the first non-blank line of the body, never stored as input.';
     displayName: 'Note';
     icon: {
       type: 'blueprint';
@@ -133,26 +146,37 @@ export interface NoteRecord extends $ObjectTypeDefinition {
       name: 'cube';
     };
     implements: [];
-    interfaceMap: {
-      DomainGovernedArtifact: {};
-    };
-    inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
-    };
+    interfaceMap: {};
+    inverseInterfaceMap: {};
     links: {
-      catalogEntry: $ObjectMetadata.Link<CatalogEntry, false>;
+      checklists: $ObjectMetadata.Link<Checklist, true>;
+      labels: $ObjectMetadata.Link<NoteLabel, true>;
       pins: $ObjectMetadata.Link<NotePin, true>;
+      reminders: $ObjectMetadata.Link<Reminder, true>;
+      shares: $ObjectMetadata.Link<NoteShare, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'noteId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'ArchivedAt'
+       */
+      archivedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'Body'
        */
       body: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Color'
+       */
+      color: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -168,49 +192,43 @@ export interface NoteRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'Kind'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      kind: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'NoteId'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      noteId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ExecutionMode'
+       *   display name: 'OwnerHandle'
        */
-      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      ownerHandle: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'GovernanceStatus'
+       *   display name: 'State'
        */
-      governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      state: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsPinned'
+       *   display name: 'TrashedAt'
        */
-      isPinned: $PropertyDef<'boolean', 'nullable', 'single'>;
+      trashedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'UpdatedAt'
        */
       updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ValidationDigest'
-       */
-      validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.NoteRecord';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'derivedTitle';
     type: 'object';
     visibility: undefined;
   };
@@ -220,7 +238,7 @@ export const NoteRecord = {
   type: 'object',
   apiName: 'NoteRecord',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'noteId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.NoteRecord',

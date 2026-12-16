@@ -16,17 +16,7 @@ import type {
 } from '@osdk/client';
 
 export namespace NotePin {
-  export type PropertyKeys =
-    | 'createdAt'
-    | 'egressPermitted'
-    | 'entityId'
-    | 'executionMode'
-    | 'governanceStatus'
-    | 'isActive'
-    | 'noteEntityId'
-    | 'pinnedAt'
-    | 'updatedAt'
-    | 'validationDigest';
+  export type PropertyKeys = 'noteId' | 'ownerHandle' | 'pinId' | 'pinnedAt';
 
   export interface Links {
     readonly note: $SingleLinkAccessor<NoteRecord>;
@@ -36,63 +26,27 @@ export namespace NotePin {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedAt'
+     *   display name: 'NoteId'
      */
-    readonly createdAt: $PropType['timestamp'] | undefined;
+    readonly noteId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'OwnerHandle'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly ownerHandle: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'PinId'
      */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'ExecutionMode'
-     */
-    readonly executionMode: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'GovernanceStatus'
-     */
-    readonly governanceStatus: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'IsActive'
-     */
-    readonly isActive: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'NoteEntityId'
-     */
-    readonly noteEntityId: $PropType['string'] | undefined;
+    readonly pinId: $PropType['string'];
     /**
      *   property status: active
      *
      *   display name: 'PinnedAt'
      */
     readonly pinnedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'UpdatedAt'
-     */
-    readonly updatedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ValidationDigest'
-     */
-    readonly validationDigest: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -114,16 +68,16 @@ export interface NotePin extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'NotePin';
-  primaryKeyApiName: 'entityId';
+  primaryKeyApiName: 'pinId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: NotePin.ObjectSet;
     props: NotePin.Props;
     linksType: NotePin.Links;
     strictProps: NotePin.StrictProps;
-    requiredProps: 'entityId';
+    requiredProps: 'pinId';
     apiName: 'NotePin';
-    description: 'A pinning decision that elevates a note in the list view. Pinning is a view decision, not a sort decision.';
+    description: 'Pins a note to the top of the list. Pinning is a view decision, not a sort key; unpinning deletes the pin.';
     displayName: 'Pin';
     icon: {
       type: 'blueprint';
@@ -131,83 +85,43 @@ export interface NotePin extends $ObjectTypeDefinition {
       name: 'cube';
     };
     implements: [];
-    interfaceMap: {
-      DomainGovernedArtifact: {};
-    };
-    inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
-    };
+    interfaceMap: {};
+    inverseInterfaceMap: {};
     links: {
       note: $ObjectMetadata.Link<NoteRecord, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'pinId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CreatedAt'
+       *   display name: 'NoteId'
        */
-      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      noteId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'OwnerHandle'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ownerHandle: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'PinId'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ExecutionMode'
-       */
-      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'GovernanceStatus'
-       */
-      governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'IsActive'
-       */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'NoteEntityId'
-       */
-      noteEntityId: $PropertyDef<'string', 'nullable', 'single'>;
+      pinId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'PinnedAt'
        */
       pinnedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'UpdatedAt'
-       */
-      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ValidationDigest'
-       */
-      validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.NotePin';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'pinId';
     type: 'object';
     visibility: undefined;
   };
@@ -217,7 +131,7 @@ export const NotePin = {
   type: 'object',
   apiName: 'NotePin',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'pinId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.NotePin',

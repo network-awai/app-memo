@@ -25,6 +25,33 @@ someone who has never written a note describes a filter they never set.
 app has no business reading Documents; it reads the notes it created. Same
 capability aiueos's `examples/apps/notes.edn` requests, for the same reason.
 
+## Ontology (OSDK)
+
+`osdk/ontology.mts` is the user ontology, measured against Google Keep. It only describes
+user data:
+
+| Object type | What it is |
+|---|---|
+| `NoteRecord` (Note) | A text or checklist note: color, active / archived / trashed, derived title. |
+| `NotePin` | A pin; unpinning deletes it. |
+| `Label`, `NoteLabel` | User labels and which notes carry them. |
+| `Checklist`, `ChecklistItem` | The checklist of a checklist note and its items (one indent level). |
+| `Reminder` | A time reminder, optionally pointing at a Yotei `CalendarEvent`. |
+| `NoteShare` | A collaborator share with a renrakusaki `Person`, gated by the KOTOBA-164 consent rule. |
+
+`CalendarEvent` (app-yotei) and `Person` (app-renrakusaki) are referenced by api name and
+primary key, never copied. Every action has validation rules in `osdk/domain-rules.mts`;
+the Functions (`notesByLabel`, `pinnedNotes`, `remindersDue`, `searchNotes`,
+`notesInPlace`, `checklistProgress`) are in `osdk/functions.mts`. Repository records
+(model provenance, catalog entry, dependency floors, test suites) live in the separate
+`osdk/repo-meta/ontology.mts`. Fixtures are synthetic and PII-free.
+
+```sh
+pnpm --dir osdk install
+pnpm --dir osdk run generate-sdk   # after editing ontology.mts or repo-meta/ontology.mts
+pnpm --dir osdk run check          # drift checks, typecheck, action and Function tests
+```
+
 ## Test
 
 ```sh
