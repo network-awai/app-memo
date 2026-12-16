@@ -1,11 +1,12 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { NotePin } from './NotePin.js';
-import type { NoteLabel } from './NoteLabel.js';
 import type { Checklist } from './Checklist.js';
-import type { Reminder } from './Reminder.js';
+import type { Label } from './Label.js';
 import type { NoteShare } from './NoteShare.js';
+import type { Reminder } from './Reminder.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -21,23 +22,29 @@ import type {
 
 export namespace Note {
   export type PropertyKeys =
-    | 'archivedAt'
     | 'body'
+    | 'canonicalTargetId'
     | 'color'
     | 'createdAt'
-    | 'derivedTitle'
+    | 'egressPermitted'
+    | 'executionMode'
+    | 'governanceStatus'
+    | 'isPinned'
     | 'kind'
     | 'noteId'
-    | 'ownerHandle'
+    | 'ontologyVerificationState'
+    | 'ownerActorId'
+    | 'repositoryAnchorId'
     | 'state'
-    | 'trashedAt'
-    | 'updatedAt';
+    | 'updatedAt'
+    | 'validationDigest';
 
   export interface Links {
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly checklists: Checklist.ObjectSet;
-    readonly labels: NoteLabel.ObjectSet;
-    readonly pins: NotePin.ObjectSet;
+    readonly labels: Label.ObjectSet;
     readonly reminders: Reminder.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
     readonly shares: NoteShare.ObjectSet;
   }
 
@@ -45,15 +52,15 @@ export namespace Note {
     /**
      *   property status: active
      *
-     *   display name: 'ArchivedAt'
-     */
-    readonly archivedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'Body'
      */
     readonly body: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -69,9 +76,27 @@ export namespace Note {
     /**
      *   property status: active
      *
-     *   display name: 'DerivedTitle'
+     *   display name: 'EgressPermitted'
      */
-    readonly derivedTitle: $PropType['string'] | undefined;
+    readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ExecutionMode'
+     */
+    readonly executionMode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'GovernanceStatus'
+     */
+    readonly governanceStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'IsPinned'
+     */
+    readonly isPinned: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -87,9 +112,21 @@ export namespace Note {
     /**
      *   property status: active
      *
-     *   display name: 'OwnerHandle'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly ownerHandle: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OwnerActorId'
+     */
+    readonly ownerActorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -99,15 +136,15 @@ export namespace Note {
     /**
      *   property status: active
      *
-     *   display name: 'TrashedAt'
-     */
-    readonly trashedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'UpdatedAt'
      */
     readonly updatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ValidationDigest'
+     */
+    readonly validationDigest: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -138,7 +175,7 @@ export interface Note extends $ObjectTypeDefinition {
     strictProps: Note.StrictProps;
     requiredProps: 'noteId';
     apiName: 'Note';
-    description: 'A note. Text or checklist, with a color, and in one of three places: active, archive or trash. Its title is derived from the first non-blank line of the body, never stored as input.';
+    description: 'A user-authored note of kind text or checklist. Title is derived from the first non-blank line of body, never stored. Lifecycle states: active, archived, trashed.';
     displayName: 'Note';
     icon: {
       type: 'blueprint';
@@ -146,13 +183,18 @@ export interface Note extends $ObjectTypeDefinition {
       name: 'cube';
     };
     implements: [];
-    interfaceMap: {};
-    inverseInterfaceMap: {};
+    interfaceMap: {
+      'gov.DomainGovernedArtifact': {};
+    };
+    inverseInterfaceMap: {
+      'gov.DomainGovernedArtifact': {};
+    };
     links: {
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       checklists: $ObjectMetadata.Link<Checklist, true>;
-      labels: $ObjectMetadata.Link<NoteLabel, true>;
-      pins: $ObjectMetadata.Link<NotePin, true>;
+      labels: $ObjectMetadata.Link<Label, true>;
       reminders: $ObjectMetadata.Link<Reminder, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
       shares: $ObjectMetadata.Link<NoteShare, true>;
     };
     pluralDisplayName: '';
@@ -162,15 +204,15 @@ export interface Note extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ArchivedAt'
-       */
-      archivedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'Body'
        */
       body: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,9 +228,27 @@ export interface Note extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DerivedTitle'
+       *   display name: 'EgressPermitted'
        */
-      derivedTitle: $PropertyDef<'string', 'nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ExecutionMode'
+       */
+      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'GovernanceStatus'
+       */
+      governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'IsPinned'
+       */
+      isPinned: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,9 +264,21 @@ export interface Note extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'OwnerHandle'
+       *   display name: 'OntologyVerificationState'
        */
-      ownerHandle: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OwnerActorId'
+       */
+      ownerActorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,19 +288,19 @@ export interface Note extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'TrashedAt'
-       */
-      trashedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'UpdatedAt'
        */
       updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ValidationDigest'
+       */
+      validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.Note';
     status: 'ACTIVE';
-    titleProperty: 'derivedTitle';
+    titleProperty: 'noteId';
     type: 'object';
     visibility: undefined;
   };

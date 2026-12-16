@@ -17,27 +17,32 @@ import type {
 
 export namespace ChecklistItem {
   export type PropertyKeys =
-    | 'checkedAt'
+    | 'canonicalTargetId'
     | 'checklistId'
+    | 'checklistItemId'
     | 'createdAt'
-    | 'isChecked'
-    | 'itemId'
-    | 'parentItemId'
-    | 'position'
+    | 'egressPermitted'
+    | 'executionMode'
+    | 'governanceStatus'
+    | 'isCompleted'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'sortOrder'
     | 'text'
-    | 'updatedAt';
+    | 'updatedAt'
+    | 'validationDigest';
 
   export interface Links {
-    readonly checklist: $SingleLinkAccessor<Checklist>;
+    readonly parentChecklist: $SingleLinkAccessor<Checklist>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CheckedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly checkedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -47,33 +52,57 @@ export namespace ChecklistItem {
     /**
      *   property status: active
      *
+     *   display name: 'ChecklistItemId'
+     */
+    readonly checklistItemId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsChecked'
+     *   display name: 'EgressPermitted'
      */
-    readonly isChecked: $PropType['boolean'] | undefined;
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ItemId'
+     *   display name: 'ExecutionMode'
      */
-    readonly itemId: $PropType['string'];
+    readonly executionMode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ParentItemId'
+     *   display name: 'GovernanceStatus'
      */
-    readonly parentItemId: $PropType['string'] | undefined;
+    readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Position'
+     *   display name: 'IsCompleted'
      */
-    readonly position: $PropType['integer'] | undefined;
+    readonly isCompleted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SortOrder'
+     */
+    readonly sortOrder: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -86,6 +115,12 @@ export namespace ChecklistItem {
      *   display name: 'UpdatedAt'
      */
     readonly updatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ValidationDigest'
+     */
+    readonly validationDigest: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -107,16 +142,16 @@ export interface ChecklistItem extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'ChecklistItem';
-  primaryKeyApiName: 'itemId';
+  primaryKeyApiName: 'checklistItemId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: ChecklistItem.ObjectSet;
     props: ChecklistItem.Props;
     linksType: ChecklistItem.Links;
     strictProps: ChecklistItem.StrictProps;
-    requiredProps: 'itemId';
+    requiredProps: 'checklistItemId';
     apiName: 'ChecklistItem';
-    description: 'One line of a checklist; can be indented one level under another item.';
+    description: 'A single item within a checklist, with a checked/unchecked state.';
     displayName: 'Checklist Item';
     icon: {
       type: 'blueprint';
@@ -124,21 +159,25 @@ export interface ChecklistItem extends $ObjectTypeDefinition {
       name: 'cube';
     };
     implements: [];
-    interfaceMap: {};
-    inverseInterfaceMap: {};
+    interfaceMap: {
+      'gov.DomainGovernedArtifact': {};
+    };
+    inverseInterfaceMap: {
+      'gov.DomainGovernedArtifact': {};
+    };
     links: {
-      checklist: $ObjectMetadata.Link<Checklist, false>;
+      parentChecklist: $ObjectMetadata.Link<Checklist, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'itemId';
+    primaryKeyApiName: 'checklistItemId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CheckedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      checkedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -148,33 +187,57 @@ export interface ChecklistItem extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'ChecklistItemId'
+       */
+      checklistItemId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsChecked'
+       *   display name: 'EgressPermitted'
        */
-      isChecked: $PropertyDef<'boolean', 'nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ItemId'
+       *   display name: 'ExecutionMode'
        */
-      itemId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ParentItemId'
+       *   display name: 'GovernanceStatus'
        */
-      parentItemId: $PropertyDef<'string', 'nullable', 'single'>;
+      governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Position'
+       *   display name: 'IsCompleted'
        */
-      position: $PropertyDef<'integer', 'nullable', 'single'>;
+      isCompleted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SortOrder'
+       */
+      sortOrder: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -187,10 +250,16 @@ export interface ChecklistItem extends $ObjectTypeDefinition {
        *   display name: 'UpdatedAt'
        */
       updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ValidationDigest'
+       */
+      validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.ChecklistItem';
     status: 'ACTIVE';
-    titleProperty: 'text';
+    titleProperty: 'checklistItemId';
     type: 'object';
     visibility: undefined;
   };
@@ -200,7 +269,7 @@ export const ChecklistItem = {
   type: 'object',
   apiName: 'ChecklistItem',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'itemId',
+  primaryKeyApiName: 'checklistItemId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.ChecklistItem',

@@ -1,220 +1,559 @@
-// User ontology for network-awai/app-memo (Memo, a notes app measured against Google Keep).
-// Only user data lives here. Repository-management types (model provenance, catalog entry,
-// dependency floors, test suites) live in osdk/repo-meta/ontology.mts.
-//
-// Cross-app references (by api name, never copied):
-//   Reminder.yoteiEventId     -> CalendarEvent (network-awai/app-yotei)
-//   NoteShare.granteePersonId -> Person        (network-awai/app-renrakusaki)
-import { bool, createAction, deleteAction, foreignObject, int, link, modifyAction, object, str, ts } from "./maker-kit.mts";
+import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
+  defineCreateObjectAction,
+  defineLink,
+  defineObject,
+  importOntologyEntity,
+  importSharedPropertyType,
+} from "@osdk/maker";
 
-export const NOTE_COLORS = ["default", "red", "orange", "yellow", "green", "teal", "blue", "purple", "pink", "brown", "gray"] as const;
-export const NOTE_STATES = ["active", "archived", "trashed"] as const;
-export const NOTE_KINDS = ["text", "checklist"] as const;
-export const REMINDER_RECURRENCES = ["none", "daily", "weekly", "monthly", "yearly"] as const;
-export const REMINDER_STATES = ["scheduled", "dismissed"] as const;
-export const SHARE_AUDIENCES = ["owned-org", "external-link", "external-send"] as const;
-export const SHARE_STATES = ["active", "revoked"] as const;
-const ACTORS = ["human", "agent"] as const;
-const HANDLE = "^[a-z0-9][a-z0-9-]{2,62}[a-z0-9]$";
+const str = () => ({ type: "string" as const });
+const int = () => ({ type: "integer" as const });
+const dbl = () => ({ type: "double" as const });
+const bool = () => ({ type: "boolean" as const });
+const ts = () => ({ type: "timestamp" as const });
 
-// ---------------------------------------------------------------------------
-// Cross-app object types (reference stubs: api name + primary key)
-// ---------------------------------------------------------------------------
-export const calendarEventRef = foreignObject("CalendarEvent", "Calendar Event", "Calendar Events", "eventId");
-export const personRef = foreignObject("Person", "Person", "People", "personId");
+const oneOf = (values: readonly string[]) => ({
+  type: "oneOf" as const,
+  oneOf: values.map((value) => ({
+    label: value,
+    value: { type: "string" as const, string: value },
+  })),
+});
 
-// ---------------------------------------------------------------------------
-// Object types
-// ---------------------------------------------------------------------------
-export const note = object({
+const reqStr = () => ({ customParameterType: "string" as const, required: true });
+const reqInt = () => ({ customParameterType: "integer" as const, required: true });
+const reqDbl = () => ({ customParameterType: "double" as const, required: true });
+const reqBool = () => ({ customParameterType: "boolean" as const, required: true });
+const reqTs = () => ({ customParameterType: "timestamp" as const, required: true });
+const reqChoice = (values: readonly string[]) => ({
+  customParameterType: "string" as const,
+  required: true,
+  allowedValues: oneOf(values),
+});
+
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
+  apiName: "validationDigest",
+  packageName: "gov",
+  typeHint: "string",
+});
+export const sptExecutionMode = importSharedPropertyType({
+  apiName: "executionMode",
+  packageName: "gov",
+  typeHint: "string",
+});
+export const sptEgressPermitted = importSharedPropertyType({
+  apiName: "egressPermitted",
+  packageName: "gov",
+  typeHint: "boolean",
+});
+export const sptGovernanceStatus = importSharedPropertyType({
+  apiName: "governanceStatus",
+  packageName: "gov",
+  typeHint: "string",
+});
+
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
+  },
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+const interfaceMapping = [
+  {
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
+    propertyMapping: [
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
+    ],
+  },
+];
+
+export const objNote = defineObject({
   apiName: "Note",
   displayName: "Note",
   pluralDisplayName: "Notes",
-  description: "A note. Text or checklist, with a color, and in one of three places: active, archive or trash. Its title is derived from the first non-blank line of the body, never stored as input.",
-  primaryKey: "noteId",
-  title: "derivedTitle",
+  description: "A user-authored note of kind text or checklist. Title is derived from the first non-blank line of body, never stored. Lifecycle states: active, archived, trashed.",
+  primaryKeyPropertyApiName: "noteId",
+  titlePropertyApiName: "noteId",
+  implementsInterfaces: interfaceMapping,
   properties: {
-    noteId: str, ownerHandle: str, derivedTitle: str, body: str, kind: str, color: str, state: str,
-    createdAt: ts, updatedAt: ts, archivedAt: ts, trashedAt: ts,
+    noteId: str(),
+    body: str(),
+    color: str(),
+    kind: str(),
+    state: str(),
+    isPinned: bool(),
+    ownerActorId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
   },
 });
 
-export const notePin = object({
-  apiName: "NotePin",
-  displayName: "Pin",
-  pluralDisplayName: "Pins",
-  description: "Pins a note to the top of the list. Pinning is a view decision, not a sort key; unpinning deletes the pin.",
-  primaryKey: "pinId",
-  title: "pinId",
-  properties: { pinId: str, noteId: str, ownerHandle: str, pinnedAt: ts },
-});
-
-export const label = object({
-  apiName: "Label",
-  displayName: "Label",
-  pluralDisplayName: "Labels",
-  description: "A user-defined label. Names are unique per owner, compared case-insensitively.",
-  primaryKey: "labelId",
-  title: "name",
-  properties: { labelId: str, ownerHandle: str, name: str, createdAt: ts, updatedAt: ts },
-});
-
-export const noteLabel = object({
-  apiName: "NoteLabel",
-  displayName: "Note Label",
-  pluralDisplayName: "Note Labels",
-  description: "Puts one label on one note (many-to-many between notes and labels).",
-  primaryKey: "noteLabelId",
-  title: "noteLabelId",
-  properties: { noteLabelId: str, noteId: str, labelId: str, createdAt: ts },
-});
-
-export const checklist = object({
+export const objChecklist = defineObject({
   apiName: "Checklist",
   displayName: "Checklist",
   pluralDisplayName: "Checklists",
-  description: "The checklist body of a checklist note (at most one per note).",
-  primaryKey: "checklistId",
-  title: "checklistId",
-  properties: { checklistId: str, noteId: str, hideCheckedItems: bool, createdAt: ts, updatedAt: ts },
+  description: "A checklist container attached to a checklist-kind note, holding ordered checklist items.",
+  primaryKeyPropertyApiName: "checklistId",
+  titlePropertyApiName: "checklistId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    checklistId: str(),
+    noteId: str(),
+    statusLabel: str(),
+    domainRef: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
 });
 
-export const checklistItem = object({
+export const objChecklistItem = defineObject({
   apiName: "ChecklistItem",
   displayName: "Checklist Item",
   pluralDisplayName: "Checklist Items",
-  description: "One line of a checklist; can be indented one level under another item.",
-  primaryKey: "itemId",
-  title: "text",
+  description: "A single item within a checklist, with a checked/unchecked state.",
+  primaryKeyPropertyApiName: "checklistItemId",
+  titlePropertyApiName: "checklistItemId",
+  implementsInterfaces: interfaceMapping,
   properties: {
-    itemId: str, checklistId: str, text: str, position: int, parentItemId: str, isChecked: bool,
-    checkedAt: ts, createdAt: ts, updatedAt: ts,
+    checklistItemId: str(),
+    checklistId: str(),
+    text: str(),
+    isCompleted: bool(),
+    sortOrder: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
   },
 });
 
-export const reminder = object({
+export const objLabel = defineObject({
+  apiName: "Label",
+  displayName: "Label",
+  pluralDisplayName: "Labels",
+  description: "A user-defined tag that can be applied to notes for categorization and filtering.",
+  primaryKeyPropertyApiName: "labelId",
+  titlePropertyApiName: "labelId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    labelId: str(),
+    name: str(),
+    color: str(),
+    statusLabel: str(),
+    noteId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objNoteShare = defineObject({
+  apiName: "NoteShare",
+  displayName: "Note Share",
+  pluralDisplayName: "Note Shares",
+  description: "A sharing record granting access to a note. Audience types: owned-org, external-link, external-send. States: active, revoked.",
+  primaryKeyPropertyApiName: "shareId",
+  titlePropertyApiName: "shareId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    shareId: str(),
+    noteId: str(),
+    granteePersonId: str(),
+    audience: str(),
+    state: str(),
+    revokedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objReminder = defineObject({
   apiName: "Reminder",
   displayName: "Reminder",
   pluralDisplayName: "Reminders",
-  description: "A time reminder on a note. It may point at the Yotei CalendarEvent it was created with.",
-  primaryKey: "reminderId",
-  title: "reminderId",
+  description: "A time-based reminder attached to a note. Supports recurrence patterns: none, daily, weekly, monthly, yearly. States: scheduled, dismissed.",
+  primaryKeyPropertyApiName: "reminderId",
+  titlePropertyApiName: "reminderId",
+  implementsInterfaces: interfaceMapping,
   properties: {
-    reminderId: str, noteId: str, ownerHandle: str, remindAt: ts, recurrence: str, state: str,
-    yoteiEventId: str, createdAt: ts, updatedAt: ts,
+    reminderId: str(),
+    noteId: str(),
+    yoteiEventId: str(),
+    triggerAt: ts(),
+    recurrence: str(),
+    state: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
   },
 });
 
-export const noteShare = object({
-  apiName: "NoteShare",
-  displayName: "Share",
-  pluralDisplayName: "Shares",
-  description: "Shares a note with a collaborator (a renrakusaki Person). Consent-gated by KOTOBA-164; stores only ids and digests.",
-  primaryKey: "shareId",
-  title: "shareId",
-  properties: {
-    shareId: str, noteId: str, granteePersonId: str, audience: str, state: str, actorKind: str, ownerConfirmed: bool,
-    consentScope: str, consentRecordDigest: str, consentExpiresAt: ts, createdAt: ts, revokedAt: ts,
+export const linkNoteHasChecklist = defineLink({
+  apiName: "noteHasChecklist",
+  one: {
+    object: objNote,
+    metadata: {
+      apiName: "checklists",
+      displayName: "checklists",
+      pluralDisplayName: "checklists",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objChecklist,
+    metadata: {
+      apiName: "parentNote",
+      displayName: "parentNote",
+      pluralDisplayName: "parentNote",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "noteId",
+});
+
+export const linkChecklistHasItem = defineLink({
+  apiName: "checklistHasItem",
+  one: {
+    object: objChecklist,
+    metadata: {
+      apiName: "items",
+      displayName: "items",
+      pluralDisplayName: "items",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objChecklistItem,
+    metadata: {
+      apiName: "parentChecklist",
+      displayName: "parentChecklist",
+      pluralDisplayName: "parentChecklist",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "checklistId",
+});
+
+export const linkNoteCarriesLabel = defineLink({
+  apiName: "noteCarriesLabel",
+  one: {
+    object: objNote,
+    metadata: {
+      apiName: "labels",
+      displayName: "labels",
+      pluralDisplayName: "labels",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objLabel,
+    metadata: {
+      apiName: "taggedNotes",
+      displayName: "taggedNotes",
+      pluralDisplayName: "taggedNotes",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "noteId",
+});
+
+export const linkNoteHasShare = defineLink({
+  apiName: "noteHasShare",
+  one: {
+    object: objNote,
+    metadata: {
+      apiName: "shares",
+      displayName: "shares",
+      pluralDisplayName: "shares",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objNoteShare,
+    metadata: {
+      apiName: "sharedNote",
+      displayName: "sharedNote",
+      pluralDisplayName: "sharedNote",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "noteId",
+});
+
+export const linkNoteHasReminder = defineLink({
+  apiName: "noteHasReminder",
+  one: {
+    object: objNote,
+    metadata: {
+      apiName: "reminders",
+      displayName: "reminders",
+      pluralDisplayName: "reminders",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objReminder,
+    metadata: {
+      apiName: "remindedNote",
+      displayName: "remindedNote",
+      pluralDisplayName: "remindedNote",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "noteId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "appMemoNotesToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "appMemoNotesGovernedRecords",
+      displayName: "appMemoNotesGovernedRecords",
+      pluralDisplayName: "appMemoNotesGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objNote,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "appMemoNotesToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "appMemoNotesDomainItems",
+      displayName: "appMemoNotesDomainItems",
+      pluralDisplayName: "appMemoNotesDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objNote,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
+export const actionCreateNote = defineCreateObjectAction({
+  objectType: objNote,
+  apiName: "create-note",
+  displayName: "Create Note",
+  description: "Creates a new note with body, color, and kind. Title is derived from the first non-blank line of body.",
+  status: "active",
+  parameterConfiguration: {
+    noteId: reqStr(),
+    body: reqStr(),
+    color: reqStr(),
+    kind: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
   },
 });
 
-// ---------------------------------------------------------------------------
-// Link types
-// ---------------------------------------------------------------------------
-export const notePins = link("memo-note-pins", note, "note", notePin, "pins", "noteId");
-export const noteLabels = link("memo-note-labels", note, "note", noteLabel, "labels", "noteId");
-export const labelNotes = link("memo-label-notes", label, "label", noteLabel, "noteLabels", "labelId");
-export const noteChecklist = link("memo-note-checklist", note, "note", checklist, "checklists", "noteId");
-export const checklistItems = link("memo-checklist-items", checklist, "checklist", checklistItem, "items", "checklistId");
-export const noteReminders = link("memo-note-reminders", note, "note", reminder, "reminders", "noteId");
-export const noteShares = link("memo-note-shares", note, "note", noteShare, "shares", "noteId");
-export const reminderCalendarEvent = link("memo-reminder-calendar-event", calendarEventRef, "calendarEvent", reminder, "memoReminders", "yoteiEventId");
-export const sharePerson = link("memo-share-person", personRef, "grantee", noteShare, "memoShares", "granteePersonId");
+export const actionUpdateNote = defineCreateObjectAction({
+  objectType: objNote,
+  apiName: "update-note",
+  displayName: "Update Note",
+  description: "Modifies the body, color, or kind of an existing note. Derived title is recomputed automatically.",
+  status: "active",
+  parameterConfiguration: {
+    noteId: reqStr(),
+    body: reqStr(),
+    color: reqStr(),
+    kind: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
 
-// ---------------------------------------------------------------------------
-// Action types (validation rules: osdk/domain-rules.mts)
-// ---------------------------------------------------------------------------
-export const createNote = createAction(note, "create-note", "Create note", "memo.note.create: create a text or checklist note in the active list.", {
-  noteId: str.type, ownerHandle: { type: "string", regex: HANDLE },
-  body: { type: "string", required: false, maxLength: 20000 }, kind: { type: "string", oneOf: NOTE_KINDS },
-  color: { type: "string", oneOf: NOTE_COLORS }, createdAt: ts.type,
+export const actionArchiveNote = defineCreateObjectAction({
+  objectType: objNote,
+  apiName: "archive-note",
+  displayName: "Archive Note",
+  description: "Transitions a note from active state to archived state, removing it from the default view.",
+  status: "active",
+  parameterConfiguration: {
+    noteId: reqStr(),
+    body: reqStr(),
+    color: reqStr(),
+    kind: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
 });
-export const updateNote = modifyAction(note, "update-note", "Edit note", "memo.note.update: change the body of a note that is not in the trash (the title follows the first line).", {
-  body: { type: "string", maxLength: 20000 }, updatedAt: ts.type,
-});
-export const setNoteColor = modifyAction(note, "set-note-color", "Change color", "memo.note.color: set the background color.", {
-  color: { type: "string", oneOf: NOTE_COLORS }, updatedAt: ts.type,
-});
-export const archiveNote = modifyAction(note, "archive-note", "Archive", "memo.note.archive: move an active note to the archive.", {
-  state: { type: "string", oneOf: ["archived"] }, archivedAt: ts.type, updatedAt: ts.type,
-});
-export const unarchiveNote = modifyAction(note, "unarchive-note", "Unarchive", "memo.note.unarchive: move an archived note back to the active list.", {
-  state: { type: "string", oneOf: ["active"] }, updatedAt: ts.type,
-});
-export const trashNote = modifyAction(note, "trash-note", "Delete (move to trash)", "memo.note.trash: move a note to the trash; it is deleted for good 7 days later.", {
-  state: { type: "string", oneOf: ["trashed"] }, trashedAt: ts.type, updatedAt: ts.type,
-});
-export const restoreNote = modifyAction(note, "restore-note", "Restore", "memo.note.restore: move a trashed note back to the active list.", {
-  state: { type: "string", oneOf: ["active"] }, updatedAt: ts.type,
-});
-export const deleteNote = deleteAction(note, "delete-note-forever", "Delete forever", "memo.note.delete: delete a trashed note for good (only from the trash, only without pins, labels, checklist, reminders or shares left).");
 
-export const pinNote = createAction(notePin, "pin-note", "Pin", "memo.pin.create: pin a note that is not in the trash.", {
-  pinId: str.type, noteId: str.type, ownerHandle: { type: "string", regex: HANDLE }, pinnedAt: ts.type,
+export const actionShareNote = defineCreateObjectAction({
+  objectType: objNoteShare,
+  apiName: "share-note",
+  displayName: "Share Note",
+  description: "Creates a share record granting access to a note with a specified audience type.",
+  status: "active",
+  parameterConfiguration: {
+    shareId: reqStr(),
+    noteId: reqStr(),
+    granteePersonId: reqStr(),
+    audience: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
 });
-export const unpinNote = deleteAction(notePin, "unpin-note", "Unpin", "memo.pin.delete: unpin a note.");
 
-export const createLabel = createAction(label, "create-label", "Create label", "memo.label.create: create a label; names are unique per owner.", {
-  labelId: str.type, ownerHandle: { type: "string", regex: HANDLE }, name: { type: "string", minLength: 1, maxLength: 50 }, createdAt: ts.type,
+export const actionSetReminder = defineCreateObjectAction({
+  objectType: objReminder,
+  apiName: "set-reminder",
+  displayName: "Set Reminder",
+  description: "Creates or updates a reminder on a note with a trigger time and optional recurrence pattern.",
+  status: "active",
+  parameterConfiguration: {
+    reminderId: reqStr(),
+    noteId: reqStr(),
+    yoteiEventId: reqStr(),
+    triggerAt: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
 });
-export const renameLabel = modifyAction(label, "rename-label", "Rename label", "memo.label.rename: rename a label; names stay unique per owner.", {
-  name: { type: "string", minLength: 1, maxLength: 50 }, updatedAt: ts.type,
-});
-export const deleteLabel = deleteAction(label, "delete-label", "Delete label", "memo.label.delete: delete a label that is on no note.");
-export const addNoteLabel = createAction(noteLabel, "add-note-label", "Add label", "memo.note-label.add: put a label on a note of the same owner (once).", {
-  noteLabelId: str.type, noteId: str.type, labelId: str.type, createdAt: ts.type,
-});
-export const removeNoteLabel = deleteAction(noteLabel, "remove-note-label", "Remove label", "memo.note-label.remove: take a label off a note.");
 
-export const createChecklist = createAction(checklist, "create-checklist", "Add checklist", "memo.checklist.create: give a checklist note its checklist (one per note).", {
-  checklistId: str.type, noteId: str.type, hideCheckedItems: bool.type, createdAt: ts.type,
+export const actionPinNote = defineCreateObjectAction({
+  objectType: objNote,
+  apiName: "pin-note",
+  displayName: "Pin Note",
+  description: "Marks a note as pinned. Pinning is a view decision, not a sort decision — it does not override user-chosen sort order.",
+  status: "active",
+  parameterConfiguration: {
+    noteId: reqStr(),
+    body: reqStr(),
+    color: reqStr(),
+    kind: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
 });
-export const updateChecklist = modifyAction(checklist, "update-checklist", "Checklist options", "memo.checklist.update: show or hide checked items.", {
-  hideCheckedItems: bool.type, updatedAt: ts.type,
-});
-export const deleteChecklist = deleteAction(checklist, "delete-checklist", "Remove checklist", "memo.checklist.delete: remove an empty checklist.");
-export const addChecklistItem = createAction(checklistItem, "add-checklist-item", "Add item", "memo.checklist-item.add: add an item, optionally indented under a top-level item.", {
-  itemId: str.type, checklistId: str.type, text: { type: "string", maxLength: 1000 }, position: int.type,
-  parentItemId: { type: "string", required: false }, createdAt: ts.type,
-});
-export const updateChecklistItem = modifyAction(checklistItem, "update-checklist-item", "Edit item", "memo.checklist-item.update: change the text or position of an item.", {
-  text: { type: "string", required: false, maxLength: 1000 }, position: { type: "integer", required: false }, updatedAt: ts.type,
-});
-export const checkChecklistItem = modifyAction(checklistItem, "check-checklist-item", "Tick / untick", "memo.checklist-item.check: tick or untick an item.", {
-  isChecked: bool.type, checkedAt: { type: "timestamp", required: false }, updatedAt: ts.type,
-});
-export const deleteChecklistItem = deleteAction(checklistItem, "delete-checklist-item", "Delete item", "memo.checklist-item.delete: delete an item that has no indented children.");
-
-export const setReminder = createAction(reminder, "set-reminder", "Remind me", "memo.reminder.set: add a time reminder to a note (one scheduled reminder per note).", {
-  reminderId: str.type, noteId: str.type, ownerHandle: { type: "string", regex: HANDLE }, remindAt: ts.type,
-  recurrence: { type: "string", oneOf: REMINDER_RECURRENCES }, state: { type: "string", oneOf: ["scheduled"] },
-  yoteiEventId: { type: "string", required: false }, createdAt: ts.type,
-});
-export const updateReminder = modifyAction(reminder, "update-reminder", "Change reminder", "memo.reminder.update: move a scheduled reminder or change how it repeats.", {
-  remindAt: ts.type, recurrence: { type: "string", oneOf: REMINDER_RECURRENCES }, updatedAt: ts.type,
-});
-export const dismissReminder = modifyAction(reminder, "dismiss-reminder", "Mark done", "memo.reminder.dismiss: mark a reminder done.", {
-  state: { type: "string", oneOf: ["dismissed"] }, updatedAt: ts.type,
-});
-export const deleteReminder = deleteAction(reminder, "delete-reminder", "Delete reminder", "memo.reminder.delete: remove a reminder.");
-
-export const shareNote = createAction(noteShare, "share-note", "Add collaborator", "memo.share.create: share a note with a Person. External transmission: admitted only by the KOTOBA-164 consent gate (osdk/consent.mts).", {
-  shareId: str.type, noteId: str.type, granteePersonId: str.type, audience: { type: "string", oneOf: SHARE_AUDIENCES },
-  state: { type: "string", oneOf: ["active"] }, actorKind: { type: "string", oneOf: ACTORS }, ownerConfirmed: bool.type,
-  consentRecordDigest: { type: "string", required: false, regex: "^[0-9a-f]{64}$" }, consentExpiresAt: { type: "timestamp", required: false },
-  createdAt: ts.type,
-});
-export const revokeNoteShare = modifyAction(noteShare, "revoke-note-share", "Remove collaborator", "memo.share.revoke: stop sharing a note with a Person.", {
-  state: { type: "string", oneOf: ["revoked"] }, revokedAt: ts.type,
-});
-export const deleteNoteShare = deleteAction(noteShare, "delete-note-share", "Forget share", "memo.share.delete: delete a revoked share record.");

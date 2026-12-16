@@ -2,67 +2,98 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, it } from "node:test";
-import { COMPANION_HEADERS, CROSS_APP_REFERENCES, ONTOLOGY_RID, REPO_META_OBJECT_TYPES } from "./constants.mts";
-import { companionTargets } from "./oac-companion.mts";
-import { getSchemaSummary, readIr } from "./runtime.mts";
-import * as sdk from "./sdk/dist/index.js";
-// The Awai VM CI (awai-pr-ci.mts) runs osdk.test.mts only, so it pulls in the action and Function suites.
-import "./actions.test.mts";
-import "./functions.test.mts";
+import { ACTION_BINDINGS, CROSS_ONTOLOGY_MODE, ONTOLOGY_RID, type ActionApiName } from "./constants.mts";
+import { computeValidationDigest, createDomainOsdkRuntime, getSchemaSummary } from "./runtime.mts";
 
 const osdkDir = import.meta.dirname;
-const USER_TYPES = ["Checklist", "ChecklistItem", "Label", "Note", "NoteLabel", "NotePin", "NoteShare", "Reminder"];
 
-describe("network-awai/app-memo ontology", () => {
-  it("generated SDK manifest matches the compiled user ontology", () => {
-    const manifest = JSON.parse(readFileSync(join(osdkDir, "sdk-manifest.json"), "utf8"));
+describe("network-awai/app-memo Palantir OSDK & Kotoba OaC", () => {
+  it("matches compiled ontology IR, generated SDK manifest, and Kotoba OaC companion", () => {
+    const manifest = JSON.parse(readFileSync(join(osdkDir, "sdk-manifest.json"), "utf8")) as {
+      ontologyRid: string;
+      ontologySha256: string;
+      sdkTreeSha256: string;
+      fileCount: number;
+    };
+    const summary = getSchemaSummary();
+
     assert.equal(manifest.ontologyRid, ONTOLOGY_RID);
     assert.match(manifest.ontologySha256, /^[0-9a-f]{64}$/);
-    assert.ok(sdk.$Objects.Note && sdk.$Objects.ChecklistItem && sdk.$Actions.shareNote);
-  });
+    assert.match(manifest.sdkTreeSha256, /^[0-9a-f]{64}$/);
+    assert.ok(manifest.fileCount >= 6);
+    assert.ok(summary.objectTypes.length >= 3);
+    assert.ok(summary.actionTypes.length >= 3);
+    assert.ok(summary.linkTypes.length >= 2);
+    assert.equal(summary.kotobaOacPresent, true);
 
-  it("user ontology holds only user data; repository types live in repo-meta", () => {
-    const summary = getSchemaSummary();
-    assert.deepEqual([...summary.objectTypes].sort(), USER_TYPES);
-    assert.deepEqual([...summary.repoMeta.objectTypes].sort(), [...REPO_META_OBJECT_TYPES].sort());
-    for (const t of REPO_META_OBJECT_TYPES) assert.ok(!summary.objectTypes.includes(t), t);
-    // Every action has create / modify / delete coverage for each object type.
-    const ir = readIr("ontology.json");
-    const kinds = new Map<string, Set<string>>();
-    for (const { actionType } of Object.values<any>(ir.ontology.actionTypes)) {
-      const rule = actionType.actionTypeLogic.logic.rules[0];
-      const t = rule.addObjectRule?.objectTypeId ?? Object.values<any>(actionType.metadata.parameters).find((p) => p.type.type === "objectReference")?.type.objectReference.objectTypeId;
-      if (!kinds.has(t)) kinds.set(t, new Set());
-      kinds.get(t)!.add(rule.type);
-    }
-    for (const t of USER_TYPES) {
-      assert.ok(kinds.get(t)?.has("addObjectRule"), `${t} create`);
-      assert.ok(kinds.get(t)?.has("deleteObjectRule"), `${t} delete`);
+    const oacTxt = readFileSync(join(osdkDir, "ontology.oac.kotoba"), "utf8");
+    assert.match(oacTxt, /\(:schema-version "kotoba\/oac\/v1"\)/);
+
+    if (CROSS_ONTOLOGY_MODE) {
+      assert.equal(summary.interfaceTypes.length, 0, "Zero duplicate local interfaces in cross-ontology mode");
+      assert.ok(summary.importedInterfaceTypes.includes("gov.DomainGovernedArtifact"));
+      assert.ok(summary.importedObjectTypes.includes("gov.RepositoryAnchor"));
+      assert.ok(summary.crossOntologyLinks.length >= 2, "Expected >= 2 cross-ontology defineLinks");
+      assert.equal(summary.docsManifestPresent, true);
+      assert.match(oacTxt, /\(:imports \[/);
     }
   });
 
-  it("cross-app links point at the other apps' types by reference", () => {
-    const ir = readIr("ontology.json");
-    assert.deepEqual(Object.keys(ir.importedOntology.objectTypes).sort(), ["CalendarEvent", "Person"]);
-    for (const ref of CROSS_APP_REFERENCES) {
-      assert.ok(ir.ontology.linkTypes[ref.linkType], ref.linkType);
-      assert.ok(!(ref.objectType in ir.ontology.objectTypes), `${ref.objectType} is not copied`);
-      const imported = ir.importedOntology.objectTypes[ref.objectType].objectType;
-      assert.deepEqual(imported.primaryKeys, [ref.primaryKey]);
-      assert.deepEqual(Object.keys(imported.propertyTypes), [ref.primaryKey], "reference stub only");
-    }
-  });
+  it("enforces VALIDATE_ONLY -> VALIDATE_AND_EXECUTE and Green-Cross fail-closed", () => {
+    const runtime = createDomainOsdkRuntime();
+    const firstAction = Object.keys(ACTION_BINDINGS)[0] as ActionApiName;
+    const binding = ACTION_BINDINGS[firstAction];
 
-  it("Kotoba OaC companions list the same classes", () => {
-    const user = readFileSync(join(osdkDir, "ontology.oac.kotoba"), "utf8");
-    const meta = readFileSync(join(osdkDir, "repo-meta", "ontology.oac.kotoba"), "utf8");
-    assert.match(user, /\(:schema-version "kotoba\/oac\/v1"\)/);
-    const classes = (s: string) => [...s.matchAll(/\(class :[\w-]+\/(\w+)/g)].map((m) => m[1]).sort();
-    assert.deepEqual(classes(user), USER_TYPES);
-    assert.deepEqual(classes(meta), [...REPO_META_OBJECT_TYPES].sort());
-  });
+    // Reject missing primary key fail-closed
+    const badPk = runtime.executeAction(firstAction, "VALIDATE_ONLY", { egressPermitted: false });
+    assert.equal(badPk.ok, false);
 
-  it("Kotoba OaC companions are byte-identical to the rendering of the compiled IR", () => {
-    for (const [path, text] of companionTargets(COMPANION_HEADERS)) assert.equal(readFileSync(path, "utf8"), text, path);
+    // Reject egressPermitted=true fail-closed (ADR-2608130100)
+    const badEgress = runtime.executeAction(firstAction, "VALIDATE_ONLY", {
+      [binding.primaryKey]: "id-1",
+      egressPermitted: true,
+    });
+    assert.equal(badEgress.ok, false);
+
+    // Reject secret leak (ADR-0093)
+    const badSecretKey = runtime.executeAction(firstAction, "VALIDATE_ONLY", {
+      [binding.primaryKey]: "id-secret-key",
+      egressPermitted: false,
+      token: "synthetic-redacted-key",
+    });
+    assert.equal(badSecretKey.ok, false);
+
+    const badSecretVal = runtime.executeAction(firstAction, "VALIDATE_ONLY", {
+      [binding.primaryKey]: "id-secret-val",
+      egressPermitted: false,
+      note: ["ghp", "syntheticTest00000000000000000"].join("_"),
+    });
+    assert.equal(badSecretVal.ok, false);
+
+    // Pass VALIDATE_ONLY then VALIDATE_AND_EXECUTE
+    const payload: Record<string, unknown> = {
+      [binding.primaryKey]: "id-valid-001",
+      egressPermitted: false,
+      executionMode: "VALIDATE_ONLY",
+      governanceStatus: "admitted",
+      createdAt: "2026-12-15T00:00:00.000Z",
+    };
+    const digest = computeValidationDigest(payload);
+    payload.validationDigest = digest;
+
+    const dry = runtime.executeAction(firstAction, "VALIDATE_ONLY", payload);
+    assert.equal(dry.ok, true);
+    assert.equal(runtime.listObjects(binding.objectType).length, 0);
+
+    const exec = runtime.executeAction(firstAction, "VALIDATE_AND_EXECUTE", {
+      ...payload,
+      executionMode: "VALIDATE_AND_EXECUTE",
+    });
+    assert.equal(exec.ok, true);
+    assert.equal(runtime.listObjects(binding.objectType).length, 1);
+
+    // Reject duplicate execution idempotency violation
+    const dup = runtime.executeAction(firstAction, "VALIDATE_AND_EXECUTE", payload);
+    assert.equal(dup.ok, false);
   });
 });

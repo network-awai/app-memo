@@ -17,14 +17,33 @@ import type {
 } from '@osdk/client';
 
 export namespace Checklist {
-  export type PropertyKeys = 'checklistId' | 'createdAt' | 'hideCheckedItems' | 'noteId' | 'updatedAt';
+  export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'checklistId'
+    | 'createdAt'
+    | 'domainRef'
+    | 'egressPermitted'
+    | 'executionMode'
+    | 'governanceStatus'
+    | 'noteId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'statusLabel'
+    | 'updatedAt'
+    | 'validationDigest';
 
   export interface Links {
     readonly items: ChecklistItem.ObjectSet;
-    readonly note: $SingleLinkAccessor<Note>;
+    readonly parentNote: $SingleLinkAccessor<Note>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -40,9 +59,27 @@ export namespace Checklist {
     /**
      *   property status: active
      *
-     *   display name: 'HideCheckedItems'
+     *   display name: 'DomainRef'
      */
-    readonly hideCheckedItems: $PropType['boolean'] | undefined;
+    readonly domainRef: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EgressPermitted'
+     */
+    readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ExecutionMode'
+     */
+    readonly executionMode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'GovernanceStatus'
+     */
+    readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -52,9 +89,33 @@ export namespace Checklist {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StatusLabel'
+     */
+    readonly statusLabel: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'UpdatedAt'
      */
     readonly updatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ValidationDigest'
+     */
+    readonly validationDigest: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -85,7 +146,7 @@ export interface Checklist extends $ObjectTypeDefinition {
     strictProps: Checklist.StrictProps;
     requiredProps: 'checklistId';
     apiName: 'Checklist';
-    description: 'The checklist body of a checklist note (at most one per note).';
+    description: 'A checklist container attached to a checklist-kind note, holding ordered checklist items.';
     displayName: 'Checklist';
     icon: {
       type: 'blueprint';
@@ -93,16 +154,26 @@ export interface Checklist extends $ObjectTypeDefinition {
       name: 'cube';
     };
     implements: [];
-    interfaceMap: {};
-    inverseInterfaceMap: {};
+    interfaceMap: {
+      'gov.DomainGovernedArtifact': {};
+    };
+    inverseInterfaceMap: {
+      'gov.DomainGovernedArtifact': {};
+    };
     links: {
       items: $ObjectMetadata.Link<ChecklistItem, true>;
-      note: $ObjectMetadata.Link<Note, false>;
+      parentNote: $ObjectMetadata.Link<Note, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'checklistId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -118,9 +189,27 @@ export interface Checklist extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HideCheckedItems'
+       *   display name: 'DomainRef'
        */
-      hideCheckedItems: $PropertyDef<'boolean', 'nullable', 'single'>;
+      domainRef: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EgressPermitted'
+       */
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ExecutionMode'
+       */
+      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'GovernanceStatus'
+       */
+      governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -130,9 +219,33 @@ export interface Checklist extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StatusLabel'
+       */
+      statusLabel: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'UpdatedAt'
        */
       updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ValidationDigest'
+       */
+      validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.Checklist';
     status: 'ACTIVE';

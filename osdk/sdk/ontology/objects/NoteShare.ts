@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { Note } from './Note.js';
-import type { Person } from './Person.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,31 +17,27 @@ import type {
 
 export namespace NoteShare {
   export type PropertyKeys =
-    | 'actorKind'
     | 'audience'
-    | 'consentExpiresAt'
-    | 'consentRecordDigest'
-    | 'consentScope'
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'egressPermitted'
+    | 'executionMode'
+    | 'governanceStatus'
     | 'granteePersonId'
     | 'noteId'
-    | 'ownerConfirmed'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'revokedAt'
     | 'shareId'
-    | 'state';
+    | 'state'
+    | 'updatedAt'
+    | 'validationDigest';
 
   export interface Links {
-    readonly grantee: $SingleLinkAccessor<Person>;
-    readonly note: $SingleLinkAccessor<Note>;
+    readonly sharedNote: $SingleLinkAccessor<Note>;
   }
 
   export interface Props {
-    /**
-     *   property status: active
-     *
-     *   display name: 'ActorKind'
-     */
-    readonly actorKind: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -52,27 +47,33 @@ export namespace NoteShare {
     /**
      *   property status: active
      *
-     *   display name: 'ConsentExpiresAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly consentExpiresAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ConsentRecordDigest'
-     */
-    readonly consentRecordDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ConsentScope'
-     */
-    readonly consentScope: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EgressPermitted'
+     */
+    readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ExecutionMode'
+     */
+    readonly executionMode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'GovernanceStatus'
+     */
+    readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -88,9 +89,15 @@ export namespace NoteShare {
     /**
      *   property status: active
      *
-     *   display name: 'OwnerConfirmed'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly ownerConfirmed: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -109,6 +116,18 @@ export namespace NoteShare {
      *   display name: 'State'
      */
     readonly state: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'UpdatedAt'
+     */
+    readonly updatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ValidationDigest'
+     */
+    readonly validationDigest: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -139,30 +158,27 @@ export interface NoteShare extends $ObjectTypeDefinition {
     strictProps: NoteShare.StrictProps;
     requiredProps: 'shareId';
     apiName: 'NoteShare';
-    description: 'Shares a note with a collaborator (a renrakusaki Person). Consent-gated by KOTOBA-164; stores only ids and digests.';
-    displayName: 'Share';
+    description: 'A sharing record granting access to a note. Audience types: owned-org, external-link, external-send. States: active, revoked.';
+    displayName: 'Note Share';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
       name: 'cube';
     };
     implements: [];
-    interfaceMap: {};
-    inverseInterfaceMap: {};
+    interfaceMap: {
+      'gov.DomainGovernedArtifact': {};
+    };
+    inverseInterfaceMap: {
+      'gov.DomainGovernedArtifact': {};
+    };
     links: {
-      grantee: $ObjectMetadata.Link<Person, false>;
-      note: $ObjectMetadata.Link<Note, false>;
+      sharedNote: $ObjectMetadata.Link<Note, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'shareId';
     primaryKeyType: 'string';
     properties: {
-      /**
-       *   property status: active
-       *
-       *   display name: 'ActorKind'
-       */
-      actorKind: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -172,27 +188,33 @@ export interface NoteShare extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ConsentExpiresAt'
+       *   display name: 'CanonicalTargetId'
        */
-      consentExpiresAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ConsentRecordDigest'
-       */
-      consentRecordDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ConsentScope'
-       */
-      consentScope: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EgressPermitted'
+       */
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ExecutionMode'
+       */
+      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'GovernanceStatus'
+       */
+      governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -208,9 +230,15 @@ export interface NoteShare extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'OwnerConfirmed'
+       *   display name: 'OntologyVerificationState'
        */
-      ownerConfirmed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -229,6 +257,18 @@ export interface NoteShare extends $ObjectTypeDefinition {
        *   display name: 'State'
        */
       state: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'UpdatedAt'
+       */
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ValidationDigest'
+       */
+      validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.NoteShare';
     status: 'ACTIVE';
