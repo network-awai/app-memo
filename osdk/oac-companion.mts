@@ -3,7 +3,7 @@
 //   osdk/ontology.oac.kotoba            <- osdk/ontology.json            (user ontology)
 //   osdk/repo-meta/ontology.oac.kotoba  <- osdk/repo-meta/ontology.json  (repository records)
 // Usage: node oac-companion.mts [--check]
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const osdkDir = import.meta.dirname;
@@ -56,12 +56,12 @@ export function renderCompanion(ir: any, h: CompanionHeader): string {
   return `${L.join("\n")}\n`;
 }
 
-export function companionTargets(h: { user: CompanionHeader; meta: CompanionHeader }) {
+export function companionTargets(h: { user: CompanionHeader; meta?: CompanionHeader }): Array<readonly [string, string]> {
   const read = (rel: string) => JSON.parse(readFileSync(join(osdkDir, rel), "utf8"));
-  return [
-    [join(osdkDir, "ontology.oac.kotoba"), renderCompanion(read("ontology.json"), h.user)],
-    [join(osdkDir, "repo-meta", "ontology.oac.kotoba"), renderCompanion(read("repo-meta/ontology.json"), h.meta)],
-  ] as const;
+  const out: Array<readonly [string, string]> = [[join(osdkDir, "ontology.oac.kotoba"), renderCompanion(read("ontology.json"), h.user)]];
+  if (h.meta && existsSync(join(osdkDir, "repo-meta", "ontology.json")))
+    out.push([join(osdkDir, "repo-meta", "ontology.oac.kotoba"), renderCompanion(read("repo-meta/ontology.json"), h.meta)]);
+  return out;
 }
 
 export function writeOrCheck(targets: ReturnType<typeof companionTargets>, check: boolean) {
@@ -80,6 +80,6 @@ export function writeOrCheck(targets: ReturnType<typeof companionTargets>, check
 }
 
 if (import.meta.main) {
-  const { COMPANION_HEADERS } = (await import(join(osdkDir, "constants.mts"))) as { COMPANION_HEADERS: { user: CompanionHeader; meta: CompanionHeader } };
+  const { COMPANION_HEADERS } = (await import(join(osdkDir, "constants.mts"))) as { COMPANION_HEADERS: { user: CompanionHeader; meta?: CompanionHeader } };
   writeOrCheck(companionTargets(COMPANION_HEADERS), process.argv.includes("--check"));
 }

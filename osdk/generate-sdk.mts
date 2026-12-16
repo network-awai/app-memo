@@ -1,5 +1,6 @@
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
+import { existsSync } from "node:fs";
 import { cp, mkdir, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -19,6 +20,7 @@ const osdkDir = import.meta.dirname;
 const writeMode = process.argv.includes("--write");
 const makerEntry = join(osdkDir, "node_modules", "@osdk", "maker", "bin", "maker.mjs");
 const nodeMajor = Number(process.versions.node.split(".")[0]);
+const hasRepoMeta = existsSync(join(osdkDir, "repo-meta", "ontology.mts"));
 
 function mergeImportedIntoOntologyIr(raw: { ontology: OntologyIr; importedOntology?: Partial<OntologyIr> }): OntologyIr {
   const ont = structuredClone(raw.ontology);
@@ -55,9 +57,13 @@ function canonicalize(value: unknown): unknown {
 async function generateInto(directory: string) {
   const ontologyPath = join(directory, "ontology.json");
   compileWithMaker(join(osdkDir, "ontology.mts"), ontologyPath, directory);
-  const repoMetaPath = join(directory, "repo-meta.ontology.json");
-  compileWithMaker(join(osdkDir, "repo-meta", "ontology.mts"), repoMetaPath, directory);
-  const rawRepoMetaJson = await readFile(repoMetaPath, "utf8");
+  // The repo-meta ontology (repository records) is optional and compiled on its own.
+  let rawRepoMetaJson: string | undefined;
+  if (hasRepoMeta) {
+    const repoMetaPath = join(directory, "repo-meta.ontology.json");
+    compileWithMaker(join(osdkDir, "repo-meta", "ontology.mts"), repoMetaPath, directory);
+    rawRepoMetaJson = await readFile(repoMetaPath, "utf8");
+  }
 
   const rawOntologyJson = await readFile(ontologyPath, "utf8");
   const parsedRaw = JSON.parse(rawOntologyJson) as { ontology: OntologyIr; importedOntology?: Partial<OntologyIr> };
@@ -159,7 +165,7 @@ try {
 
   if (writeMode) {
     await writeFile(targetOnt, first.rawOntologyJson, "utf8");
-    await writeFile(targetRepoMeta, first.rawRepoMetaJson, "utf8");
+    if (first.rawRepoMetaJson !== undefined) await writeFile(targetRepoMeta, first.rawRepoMetaJson, "utf8");
     await writeFile(targetMeta, first.metadataJson, "utf8");
     await writeFile(targetManifest, sdkManifestJson, "utf8");
     await rm(targetSdk, { recursive: true, force: true });
@@ -170,7 +176,7 @@ try {
     const curMeta = await readFile(targetMeta, "utf8").catch(() => undefined);
     const curManifest = await readFile(targetManifest, "utf8").catch(() => undefined);
     const curRepoMeta = await readFile(targetRepoMeta, "utf8").catch(() => undefined);
-    if (curRepoMeta !== first.rawRepoMetaJson) {
+    if (hasRepoMeta && curRepoMeta !== first.rawRepoMetaJson) {
       throw new Error("Checked-in osdk/repo-meta/ontology.json differs from Maker output");
     }
     if (curOnt !== first.rawOntologyJson || curMeta !== first.metadataJson || curManifest !== sdkManifestJson) {
