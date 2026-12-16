@@ -1,4 +1,4 @@
-(ns app-notes.model
+(ns app-memo.model
   "Notes' domain: the app's own documents.
 
   One capability, and a narrow one: `fs/app-data` is the app's private store,
@@ -28,7 +28,7 @@
   ([] (descriptor "All Notes"))
   ([folder]
    (source/descriptor
-    {:id :app-notes/notes
+    {:id :app-memo/notes
      :item-kind :note
      :label folder
      :capability capability

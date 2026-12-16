@@ -1,5 +1,5 @@
 (ns notes.model
-  "app-notes 判定コア — itonami dapp bundle（pure, :effects #{}）。
+  "app-memo 判定コア — itonami dapp bundle（pure, :effects #{}）。
 
   「title は派生であって保存ではない」（README の三つの決定の一つ）を guest に
   落としたもの: body の UTF-8 バイト列から派生 title の位置を判定する。
@@ -59,7 +59,7 @@
 (defn note-status [body :vector-i64] :i64
   (if (< (title-start body) 0) 1 0))
 
-;; --- tests（戻り 1 = pass。fixture は app-notes.model-test と同形）---------
+;; --- tests（戻り 1 = pass。fixture は app-memo.model-test と同形）---------
 
 (defn test-groceries [] :i64
   ;; "Groceries\nmilk\neggs": start 0, len 9

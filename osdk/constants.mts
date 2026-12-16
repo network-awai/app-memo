@@ -1,11 +1,11 @@
-export const REPO_FULL_NAME = "network-awai/app-notes" as const;
-export const ONTOLOGY_RID = "ri.ontology.main.ontology.network-awai-app-notes-v1" as const;
+export const REPO_FULL_NAME = "network-awai/app-memo" as const;
+export const ONTOLOGY_RID = "ri.ontology.main.ontology.network-awai-app-memo-v1" as const;
 export const ONTOLOGY_NAMESPACE = "network.awai.appnotes" as const;
-export const ONTOLOGY_API_NAME = "networkAwaiAppNotes" as const;
+export const ONTOLOGY_API_NAME = "networkAwaiAppMemo" as const;
 export const ONTOLOGY_DISPLAY_NAME = "App Notes Ontology" as const;
 export const ONTOLOGY_SUMMARY = "A domain ontology for a notes application built on mokuroku, modeling notes, pinning, model provenance, and the shared catalog kernel." as const;
 export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/app-notes-osdk/1" as const;
+export const SDK_PACKAGE_NAME = "@itonami/app-memo-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;

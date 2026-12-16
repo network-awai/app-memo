@@ -1,4 +1,4 @@
-(ns app-notes.page
+(ns app-memo.page
   (:require [mokuroku.catalog :as catalog]
             [mokuroku-ui.core :as mui]))
 

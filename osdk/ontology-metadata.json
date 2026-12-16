@@ -984,7 +984,7 @@
       },
       "allPropertiesV2": {},
       "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for network-awai/app-notes under ADR-2608130100 and ADR-0093.",
+      "description": "Common governed interface for network-awai/app-memo under ADR-2608130100 and ADR-0093.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
@@ -2093,10 +2093,10 @@
     }
   },
   "ontology": {
-    "apiName": "networkAwaiAppNotes",
+    "apiName": "networkAwaiAppMemo",
     "description": "A domain ontology for a notes application built on mokuroku, modeling notes, pinning, model provenance, and the shared catalog kernel.",
     "displayName": "App Notes Ontology",
-    "rid": "ri.ontology.main.ontology.network-awai-app-notes-v1"
+    "rid": "ri.ontology.main.ontology.network-awai-app-memo-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {

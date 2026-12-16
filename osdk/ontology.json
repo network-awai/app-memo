@@ -2684,7 +2684,7 @@
           "apiName": "DomainGovernedArtifact",
           "displayMetadata": {
             "displayName": "DomainGovernedArtifact",
-            "description": "Common governed interface for network-awai/app-notes under ADR-2608130100 and ADR-0093.",
+            "description": "Common governed interface for network-awai/app-memo under ADR-2608130100 and ADR-0093.",
             "icon": {
               "type": "blueprint",
               "blueprint": {
