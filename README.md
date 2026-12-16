@@ -1,4 +1,4 @@
-# app-notes
+# app-memo
 
 **Notes, on [`mokuroku`](https://github.com/kotoba-lang/mokuroku).**
 

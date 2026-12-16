@@ -1,4 +1,4 @@
-;; app-notes — itonami（dapp）の aiueos アプリ記述子（notes.edn 形）。
+;; app-memo — itonami（dapp）の aiueos アプリ記述子（notes.edn 形）。
 ;; 判定コアは aiueos/notes_model.cljk（title の派生判定）。
 ;; capability は model.cljk のいう fs/app-data（ホストが provider を供給し、
 ;; そこで grant を消費する）。この guest 自体は pure（:effects #{}）で、

@@ -1,10 +1,10 @@
-(ns app-notes.model-parity-test
+(ns app-memo.model-parity-test
   "aiueos/notes_model.cljk（itonami dapp bundle の判定コア）との parity。
   guest 側の test-*（amu test が jvm-kir/js/wasm で同じ fixture を実行）が
   置く index / length の数値と、model の derive-title の結果が一致する。
   title の長さ = guest の title-length、先頭位置 = guest の title-start。"
   (:require [clojure.test :refer [deftest is testing]]
-            [app-notes.model :as model]))
+            [app-memo.model :as model]))
 
 (deftest title-parity
   (testing "guest test-groceries: \"Groceries\" は先頭 0・長さ 9"

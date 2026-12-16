@@ -1,7 +1,7 @@
-(ns app-notes.model-test
-  (:require [app-notes.model :as model]
-            [app-notes.page :as page]
-            [app-notes.source :as source]
+(ns app-memo.model-test
+  (:require [app-memo.model :as model]
+            [app-memo.page :as page]
+            [app-memo.source :as source]
             [kotoba.test :refer [deftest is testing]]
             [design-quality.audit :as dq]
             [mokuroku.catalog :as catalog]))

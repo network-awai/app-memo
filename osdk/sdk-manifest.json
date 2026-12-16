@@ -1,14 +1,14 @@
 {
-  "ontologyRid": "ri.ontology.main.ontology.network-awai-app-notes-v1",
-  "ontologyApiName": "networkAwaiAppNotes",
-  "ontologySha256": "450bebd95f19ae372188c33fa1e55487a818cd47a187aa40639a23539517193d",
-  "ontologyMetadataSha256": "a73acc0a619a6023ddcd5b39661d351f99a02329e14ad649191d80c7879436a8",
-  "sdkTreeSha256": "8f09127b29b46785de702e9214d35f55cc13b28617b0c413aa1c947c87b82736",
+  "ontologyRid": "ri.ontology.main.ontology.network-awai-app-memo-v1",
+  "ontologyApiName": "networkAwaiAppMemo",
+  "ontologySha256": "5feb56b3ad426cc1197e2563165c5fe60be9d840f4751426f75afc6d967903e1",
+  "ontologyMetadataSha256": "2aadf9debbc33b0c23cb183afd0f5ac2967a348d06879c0b7f9e57e6b201cd6e",
+  "sdkTreeSha256": "c3ff5a6fd849ce86a7df9042d848c0278801de4140ad0c5969e242bb42e60afe",
   "fileCount": 20,
   "files": [
     {
       "path": "sdk/OntologyMetadata.ts",
-      "sha256": "efff3f96d4c51670f8f4cfe8688558a1017c4d187cc4ae0214a8e426c00d52eb"
+      "sha256": "540be02ea0a94d344c733f9e8b932dcd06ec73e30a509e8eab4641869c975d4b"
     },
     {
       "path": "sdk/index.ts",
@@ -52,7 +52,7 @@
     },
     {
       "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
-      "sha256": "c10bed17a0e1613633ad3568ee10ed43552de3c94c94f443946d027e1628d464"
+      "sha256": "c58e2b475c6c0afd442780a652804af9d6ead1d2d75c0e7c6a5e73e2dcc6c3e2"
     },
     {
       "path": "sdk/ontology/objects.ts",
