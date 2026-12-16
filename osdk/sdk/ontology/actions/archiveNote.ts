@@ -7,54 +7,149 @@ import type {
   ApplyBatchActionOptions,
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
-import type { Note } from '../objects/Note.js';
 
 export namespace archiveNote {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    archivedAt: {
-      displayName: 'ArchivedAt';
+    body: {
+      displayName: 'Body';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    color: {
+      displayName: 'Color';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    createdAt: {
+      displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    objectToModifyParameter: {
-      displayName: 'Modify object';
+    egressPermitted: {
+      displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
-      type: ActionMetadata.DataType.Object<Note>;
+      type: 'boolean';
+    };
+    executionMode: {
+      displayName: 'ExecutionMode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    governanceStatus: {
+      displayName: 'GovernanceStatus';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    isPinned: {
+      displayName: 'IsPinned';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    kind: {
+      displayName: 'Kind';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    noteId: {
+      displayName: 'NoteId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    ownerActorId: {
+      displayName: 'OwnerActorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     state: {
       displayName: 'State';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'timestamp';
+    };
+    validationDigest: {
+      displayName: 'ValidationDigest';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
   };
 
   /**
-   * memo.note.archive: move an active note to the archive.
+   * Transitions a note from active state to archived state, removing it from the default view.
    */
   export interface Params {
-    readonly archivedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly body: ActionParam.PrimitiveType<'string'>;
 
-    readonly objectToModifyParameter: ActionParam.ObjectType<Note>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly state: ActionParam.PrimitiveType<'string'>;
+    readonly color: ActionParam.PrimitiveType<'string'>;
 
-    readonly updatedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly executionMode: ActionParam.PrimitiveType<'string'>;
+
+    readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
+
+    readonly isPinned?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly kind: ActionParam.PrimitiveType<'string'>;
+
+    readonly noteId: ActionParam.PrimitiveType<'string'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly ownerActorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly state?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly validationDigest: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * memo.note.archive: move an active note to the archive.
+     * Transitions a note from active state to archived state, removing it from the default view.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: archiveNote.Params,
@@ -69,21 +164,38 @@ export namespace archiveNote {
 }
 
 /**
- * memo.note.archive: move an active note to the archive.
- * @param {ActionParam.PrimitiveType<"timestamp">} archivedAt
- * @param {ActionParam.ObjectType<Note>} objectToModifyParameter
- * @param {ActionParam.PrimitiveType<"string">} state
- * @param {ActionParam.PrimitiveType<"timestamp">} updatedAt
+ * Transitions a note from active state to archived state, removing it from the default view.
+ *
+ * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
+ * can change the behavior of the applied action. If prefills are configured, null prevents them
+ * from being applied. If a parameter modifies an object's property, null will clear the data from
+ * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} body
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} color
+ * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"boolean">} [isPinned]
+ * @param {ActionParam.PrimitiveType<"string">} kind
+ * @param {ActionParam.PrimitiveType<"string">} noteId
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [ownerActorId]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [state]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
+ * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface archiveNote extends ActionDefinition<archiveNote.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'archiveNote';
-    description: 'memo.note.archive: move an active note to the archive.';
-    displayName: 'Archive';
+    description: 'Transitions a note from active state to archived state, removing it from the default view.';
+    displayName: 'Archive Note';
     modifiedEntities: {
       Note: {
-        created: false;
-        modified: true;
+        created: true;
+        modified: false;
       };
     };
     parameters: archiveNote.ParamsDefinition;

@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { Note } from './Note.js';
-import type { CalendarEvent } from './CalendarEvent.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,22 +17,33 @@ import type {
 
 export namespace Reminder {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'egressPermitted'
+    | 'executionMode'
+    | 'governanceStatus'
     | 'noteId'
-    | 'ownerHandle'
+    | 'ontologyVerificationState'
     | 'recurrence'
-    | 'remindAt'
     | 'reminderId'
+    | 'repositoryAnchorId'
     | 'state'
+    | 'triggerAt'
     | 'updatedAt'
+    | 'validationDigest'
     | 'yoteiEventId';
 
   export interface Links {
-    readonly calendarEvent: $SingleLinkAccessor<CalendarEvent>;
-    readonly note: $SingleLinkAccessor<Note>;
+    readonly remindedNote: $SingleLinkAccessor<Note>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -43,15 +53,33 @@ export namespace Reminder {
     /**
      *   property status: active
      *
+     *   display name: 'EgressPermitted'
+     */
+    readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ExecutionMode'
+     */
+    readonly executionMode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'GovernanceStatus'
+     */
+    readonly governanceStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'NoteId'
      */
     readonly noteId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OwnerHandle'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly ownerHandle: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -61,15 +89,15 @@ export namespace Reminder {
     /**
      *   property status: active
      *
-     *   display name: 'RemindAt'
-     */
-    readonly remindAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ReminderId'
      */
     readonly reminderId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -79,9 +107,21 @@ export namespace Reminder {
     /**
      *   property status: active
      *
+     *   display name: 'TriggerAt'
+     */
+    readonly triggerAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'UpdatedAt'
      */
     readonly updatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ValidationDigest'
+     */
+    readonly validationDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -118,7 +158,7 @@ export interface Reminder extends $ObjectTypeDefinition {
     strictProps: Reminder.StrictProps;
     requiredProps: 'reminderId';
     apiName: 'Reminder';
-    description: 'A time reminder on a note. It may point at the Yotei CalendarEvent it was created with.';
+    description: 'A time-based reminder attached to a note. Supports recurrence patterns: none, daily, weekly, monthly, yearly. States: scheduled, dismissed.';
     displayName: 'Reminder';
     icon: {
       type: 'blueprint';
@@ -126,16 +166,25 @@ export interface Reminder extends $ObjectTypeDefinition {
       name: 'cube';
     };
     implements: [];
-    interfaceMap: {};
-    inverseInterfaceMap: {};
+    interfaceMap: {
+      'gov.DomainGovernedArtifact': {};
+    };
+    inverseInterfaceMap: {
+      'gov.DomainGovernedArtifact': {};
+    };
     links: {
-      calendarEvent: $ObjectMetadata.Link<CalendarEvent, false>;
-      note: $ObjectMetadata.Link<Note, false>;
+      remindedNote: $ObjectMetadata.Link<Note, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'reminderId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -145,15 +194,33 @@ export interface Reminder extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EgressPermitted'
+       */
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ExecutionMode'
+       */
+      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'GovernanceStatus'
+       */
+      governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'NoteId'
        */
       noteId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OwnerHandle'
+       *   display name: 'OntologyVerificationState'
        */
-      ownerHandle: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -163,15 +230,15 @@ export interface Reminder extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RemindAt'
-       */
-      remindAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ReminderId'
        */
       reminderId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -181,9 +248,21 @@ export interface Reminder extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'TriggerAt'
+       */
+      triggerAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'UpdatedAt'
        */
       updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ValidationDigest'
+       */
+      validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

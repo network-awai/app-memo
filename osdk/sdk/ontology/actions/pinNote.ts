@@ -11,49 +11,145 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace pinNote {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    body: {
+      displayName: 'Body';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    color: {
+      displayName: 'Color';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    createdAt: {
+      displayName: 'CreatedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    egressPermitted: {
+      displayName: 'EgressPermitted';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
+    executionMode: {
+      displayName: 'ExecutionMode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    governanceStatus: {
+      displayName: 'GovernanceStatus';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    isPinned: {
+      displayName: 'IsPinned';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    kind: {
+      displayName: 'Kind';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     noteId: {
       displayName: 'NoteId';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    ownerHandle: {
-      displayName: 'OwnerHandle';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    pinId: {
-      displayName: 'PinId';
+    ownerActorId: {
+      displayName: 'OwnerActorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    pinnedAt: {
-      displayName: 'PinnedAt';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    state: {
+      displayName: 'State';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    updatedAt: {
+      displayName: 'UpdatedAt';
+      multiplicity: false;
+      nullable: true;
       type: 'timestamp';
+    };
+    validationDigest: {
+      displayName: 'ValidationDigest';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
   };
 
   /**
-   * memo.pin.create: pin a note that is not in the trash.
+   * Marks a note as pinned. Pinning is a view decision, not a sort decision — it does not override user-chosen sort order.
    */
   export interface Params {
+    readonly body: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly color: ActionParam.PrimitiveType<'string'>;
+
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly executionMode: ActionParam.PrimitiveType<'string'>;
+
+    readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
+
+    readonly isPinned?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly kind: ActionParam.PrimitiveType<'string'>;
+
     readonly noteId: ActionParam.PrimitiveType<'string'>;
 
-    readonly ownerHandle: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly pinId: ActionParam.PrimitiveType<'string'>;
+    readonly ownerActorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly pinnedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly state?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly validationDigest: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * memo.pin.create: pin a note that is not in the trash.
+     * Marks a note as pinned. Pinning is a view decision, not a sort decision — it does not override user-chosen sort order.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: pinNote.Params,
@@ -68,19 +164,36 @@ export namespace pinNote {
 }
 
 /**
- * memo.pin.create: pin a note that is not in the trash.
+ * Marks a note as pinned. Pinning is a view decision, not a sort decision — it does not override user-chosen sort order.
+ *
+ * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
+ * can change the behavior of the applied action. If prefills are configured, null prevents them
+ * from being applied. If a parameter modifies an object's property, null will clear the data from
+ * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} body
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} color
+ * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"boolean">} [isPinned]
+ * @param {ActionParam.PrimitiveType<"string">} kind
  * @param {ActionParam.PrimitiveType<"string">} noteId
- * @param {ActionParam.PrimitiveType<"string">} ownerHandle
- * @param {ActionParam.PrimitiveType<"string">} pinId
- * @param {ActionParam.PrimitiveType<"timestamp">} pinnedAt
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [ownerActorId]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [state]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
+ * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface pinNote extends ActionDefinition<pinNote.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'pinNote';
-    description: 'memo.pin.create: pin a note that is not in the trash.';
-    displayName: 'Pin';
+    description: 'Marks a note as pinned. Pinning is a view decision, not a sort decision — it does not override user-chosen sort order.';
+    displayName: 'Pin Note';
     modifiedEntities: {
-      NotePin: {
+      Note: {
         created: true;
         modified: false;
       };

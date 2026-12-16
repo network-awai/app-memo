@@ -11,26 +11,14 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace shareNote {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    actorKind: {
-      displayName: 'ActorKind';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     audience: {
       displayName: 'Audience';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    consentExpiresAt: {
-      displayName: 'ConsentExpiresAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    consentRecordDigest: {
-      displayName: 'ConsentRecordDigest';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -40,6 +28,24 @@ export namespace shareNote {
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    egressPermitted: {
+      displayName: 'EgressPermitted';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
+    executionMode: {
+      displayName: 'ExecutionMode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    governanceStatus: {
+      displayName: 'GovernanceStatus';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     granteePersonId: {
       displayName: 'GranteePersonId';
@@ -53,11 +59,23 @@ export namespace shareNote {
       nullable: false;
       type: 'string';
     };
-    ownerConfirmed: {
-      displayName: 'OwnerConfirmed';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
-      type: 'boolean';
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    revokedAt: {
+      displayName: 'RevokedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
     };
     shareId: {
       displayName: 'ShareId';
@@ -68,40 +86,62 @@ export namespace shareNote {
     state: {
       displayName: 'State';
       multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    updatedAt: {
+      displayName: 'UpdatedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    validationDigest: {
+      displayName: 'ValidationDigest';
+      multiplicity: false;
       nullable: false;
       type: 'string';
     };
   };
 
   /**
-   * memo.share.create: share a note with a Person. External transmission: admitted only by the KOTOBA-164 consent gate (osdk/consent.mts).
+   * Creates a share record granting access to a note with a specified audience type.
    */
   export interface Params {
-    readonly actorKind: ActionParam.PrimitiveType<'string'>;
-
     readonly audience: ActionParam.PrimitiveType<'string'>;
 
-    readonly consentExpiresAt?: ActionParam.PrimitiveType<'timestamp'> | null;
-
-    readonly consentRecordDigest?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly executionMode: ActionParam.PrimitiveType<'string'>;
+
+    readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
     readonly granteePersonId: ActionParam.PrimitiveType<'string'>;
 
     readonly noteId: ActionParam.PrimitiveType<'string'>;
 
-    readonly ownerConfirmed: ActionParam.PrimitiveType<'boolean'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly revokedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly shareId: ActionParam.PrimitiveType<'string'>;
 
-    readonly state: ActionParam.PrimitiveType<'string'>;
+    readonly state?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly validationDigest: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * memo.share.create: share a note with a Person. External transmission: admitted only by the KOTOBA-164 consent gate (osdk/consent.mts).
+     * Creates a share record granting access to a note with a specified audience type.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: shareNote.Params,
@@ -116,28 +156,33 @@ export namespace shareNote {
 }
 
 /**
- * memo.share.create: share a note with a Person. External transmission: admitted only by the KOTOBA-164 consent gate (osdk/consent.mts).
+ * Creates a share record granting access to a note with a specified audience type.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} actorKind
  * @param {ActionParam.PrimitiveType<"string">} audience
- * @param {ActionParam.PrimitiveType<"timestamp">} [consentExpiresAt]
- * @param {ActionParam.PrimitiveType<"string">} [consentRecordDigest]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"string">} granteePersonId
  * @param {ActionParam.PrimitiveType<"string">} noteId
- * @param {ActionParam.PrimitiveType<"boolean">} ownerConfirmed
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [revokedAt]
  * @param {ActionParam.PrimitiveType<"string">} shareId
- * @param {ActionParam.PrimitiveType<"string">} state
+ * @param {ActionParam.PrimitiveType<"string">} [state]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
+ * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface shareNote extends ActionDefinition<shareNote.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'shareNote';
-    description: 'memo.share.create: share a note with a Person. External transmission: admitted only by the KOTOBA-164 consent gate (osdk/consent.mts).';
-    displayName: 'Add collaborator';
+    description: 'Creates a share record granting access to a note with a specified audience type.';
+    displayName: 'Share Note';
     modifiedEntities: {
       NoteShare: {
         created: true;
