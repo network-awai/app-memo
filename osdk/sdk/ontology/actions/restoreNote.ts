@@ -7,7 +7,7 @@ import type {
   ApplyBatchActionOptions,
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
-import type { NoteRecord } from '../objects/NoteRecord.js';
+import type { Note } from '../objects/Note.js';
 
 export namespace restoreNote {
   // Represents the definition of the parameters for the action
@@ -16,7 +16,7 @@ export namespace restoreNote {
       displayName: 'Modify object';
       multiplicity: false;
       nullable: false;
-      type: ActionMetadata.DataType.Object<NoteRecord>;
+      type: ActionMetadata.DataType.Object<Note>;
     };
     state: {
       displayName: 'State';
@@ -36,7 +36,7 @@ export namespace restoreNote {
    * memo.note.restore: move a trashed note back to the active list.
    */
   export interface Params {
-    readonly objectToModifyParameter: ActionParam.ObjectType<NoteRecord>;
+    readonly objectToModifyParameter: ActionParam.ObjectType<Note>;
 
     readonly state: ActionParam.PrimitiveType<'string'>;
 
@@ -62,7 +62,7 @@ export namespace restoreNote {
 
 /**
  * memo.note.restore: move a trashed note back to the active list.
- * @param {ActionParam.ObjectType<NoteRecord>} objectToModifyParameter
+ * @param {ActionParam.ObjectType<Note>} objectToModifyParameter
  * @param {ActionParam.PrimitiveType<"string">} state
  * @param {ActionParam.PrimitiveType<"timestamp">} updatedAt
  */
@@ -72,7 +72,7 @@ export interface restoreNote extends ActionDefinition<restoreNote.Signatures> {
     description: 'memo.note.restore: move a trashed note back to the active list.';
     displayName: 'Restore';
     modifiedEntities: {
-      NoteRecord: {
+      Note: {
         created: false;
         modified: true;
       };

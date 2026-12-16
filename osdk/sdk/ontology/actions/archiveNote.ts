@@ -7,7 +7,7 @@ import type {
   ApplyBatchActionOptions,
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
-import type { NoteRecord } from '../objects/NoteRecord.js';
+import type { Note } from '../objects/Note.js';
 
 export namespace archiveNote {
   // Represents the definition of the parameters for the action
@@ -22,7 +22,7 @@ export namespace archiveNote {
       displayName: 'Modify object';
       multiplicity: false;
       nullable: false;
-      type: ActionMetadata.DataType.Object<NoteRecord>;
+      type: ActionMetadata.DataType.Object<Note>;
     };
     state: {
       displayName: 'State';
@@ -44,7 +44,7 @@ export namespace archiveNote {
   export interface Params {
     readonly archivedAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly objectToModifyParameter: ActionParam.ObjectType<NoteRecord>;
+    readonly objectToModifyParameter: ActionParam.ObjectType<Note>;
 
     readonly state: ActionParam.PrimitiveType<'string'>;
 
@@ -71,7 +71,7 @@ export namespace archiveNote {
 /**
  * memo.note.archive: move an active note to the archive.
  * @param {ActionParam.PrimitiveType<"timestamp">} archivedAt
- * @param {ActionParam.ObjectType<NoteRecord>} objectToModifyParameter
+ * @param {ActionParam.ObjectType<Note>} objectToModifyParameter
  * @param {ActionParam.PrimitiveType<"string">} state
  * @param {ActionParam.PrimitiveType<"timestamp">} updatedAt
  */
@@ -81,7 +81,7 @@ export interface archiveNote extends ActionDefinition<archiveNote.Signatures> {
     description: 'memo.note.archive: move an active note to the archive.';
     displayName: 'Archive';
     modifiedEntities: {
-      NoteRecord: {
+      Note: {
         created: false;
         modified: true;
       };

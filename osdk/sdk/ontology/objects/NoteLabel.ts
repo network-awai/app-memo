@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { NoteRecord } from './NoteRecord.js';
+import type { Note } from './Note.js';
 import type { Label } from './Label.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -21,7 +21,7 @@ export namespace NoteLabel {
 
   export interface Links {
     readonly label: $SingleLinkAccessor<Label>;
-    readonly note: $SingleLinkAccessor<NoteRecord>;
+    readonly note: $SingleLinkAccessor<Note>;
   }
 
   export interface Props {
@@ -91,7 +91,7 @@ export interface NoteLabel extends $ObjectTypeDefinition {
     inverseInterfaceMap: {};
     links: {
       label: $ObjectMetadata.Link<Label, false>;
-      note: $ObjectMetadata.Link<NoteRecord, false>;
+      note: $ObjectMetadata.Link<Note, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'noteLabelId';

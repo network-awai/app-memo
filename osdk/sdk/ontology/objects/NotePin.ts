@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { NoteRecord } from './NoteRecord.js';
+import type { Note } from './Note.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,7 +19,7 @@ export namespace NotePin {
   export type PropertyKeys = 'noteId' | 'ownerHandle' | 'pinId' | 'pinnedAt';
 
   export interface Links {
-    readonly note: $SingleLinkAccessor<NoteRecord>;
+    readonly note: $SingleLinkAccessor<Note>;
   }
 
   export interface Props {
@@ -88,7 +88,7 @@ export interface NotePin extends $ObjectTypeDefinition {
     interfaceMap: {};
     inverseInterfaceMap: {};
     links: {
-      note: $ObjectMetadata.Link<NoteRecord, false>;
+      note: $ObjectMetadata.Link<Note, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'pinId';

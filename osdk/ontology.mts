@@ -27,7 +27,7 @@ export const personRef = foreignObject("Person", "Person", "People", "personId")
 // Object types
 // ---------------------------------------------------------------------------
 export const note = object({
-  apiName: "NoteRecord",
+  apiName: "Note",
   displayName: "Note",
   pluralDisplayName: "Notes",
   description: "A note. Text or checklist, with a color, and in one of three places: active, archive or trash. Its title is derived from the first non-blank line of the body, never stored as input.",

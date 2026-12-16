@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { NoteRecord } from './NoteRecord.js';
+import type { Note } from './Note.js';
 import type { ChecklistItem } from './ChecklistItem.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -21,7 +21,7 @@ export namespace Checklist {
 
   export interface Links {
     readonly items: ChecklistItem.ObjectSet;
-    readonly note: $SingleLinkAccessor<NoteRecord>;
+    readonly note: $SingleLinkAccessor<Note>;
   }
 
   export interface Props {
@@ -97,7 +97,7 @@ export interface Checklist extends $ObjectTypeDefinition {
     inverseInterfaceMap: {};
     links: {
       items: $ObjectMetadata.Link<ChecklistItem, true>;
-      note: $ObjectMetadata.Link<NoteRecord, false>;
+      note: $ObjectMetadata.Link<Note, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'checklistId';

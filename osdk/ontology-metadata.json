@@ -134,7 +134,7 @@
       "displayName": "Archive",
       "operations": [
         {
-          "objectTypeApiName": "NoteRecord",
+          "objectTypeApiName": "Note",
           "type": "modifyObject"
         }
       ],
@@ -150,8 +150,8 @@
         },
         "objectToModifyParameter": {
           "dataType": {
-            "objectApiName": "NoteRecord",
-            "objectTypeApiName": "NoteRecord",
+            "objectApiName": "Note",
+            "objectTypeApiName": "Note",
             "type": "object"
           },
           "description": "",
@@ -374,7 +374,7 @@
       "displayName": "Create note",
       "operations": [
         {
-          "objectTypeApiName": "NoteRecord",
+          "objectTypeApiName": "Note",
           "type": "createObject"
         }
       ],
@@ -610,15 +610,15 @@
       "displayName": "Delete forever",
       "operations": [
         {
-          "objectTypeApiName": "NoteRecord",
+          "objectTypeApiName": "Note",
           "type": "deleteObject"
         }
       ],
       "parameters": {
         "objectToDeleteParameter": {
           "dataType": {
-            "objectApiName": "NoteRecord",
-            "objectTypeApiName": "NoteRecord",
+            "objectApiName": "Note",
+            "objectTypeApiName": "Note",
             "type": "object"
           },
           "description": "",
@@ -885,15 +885,15 @@
       "displayName": "Restore",
       "operations": [
         {
-          "objectTypeApiName": "NoteRecord",
+          "objectTypeApiName": "Note",
           "type": "modifyObject"
         }
       ],
       "parameters": {
         "objectToModifyParameter": {
           "dataType": {
-            "objectApiName": "NoteRecord",
-            "objectTypeApiName": "NoteRecord",
+            "objectApiName": "Note",
+            "objectTypeApiName": "Note",
             "type": "object"
           },
           "description": "",
@@ -1001,7 +1001,7 @@
       "displayName": "Change color",
       "operations": [
         {
-          "objectTypeApiName": "NoteRecord",
+          "objectTypeApiName": "Note",
           "type": "modifyObject"
         }
       ],
@@ -1071,8 +1071,8 @@
         },
         "objectToModifyParameter": {
           "dataType": {
-            "objectApiName": "NoteRecord",
-            "objectTypeApiName": "NoteRecord",
+            "objectApiName": "Note",
+            "objectTypeApiName": "Note",
             "type": "object"
           },
           "description": "",
@@ -1407,15 +1407,15 @@
       "displayName": "Delete (move to trash)",
       "operations": [
         {
-          "objectTypeApiName": "NoteRecord",
+          "objectTypeApiName": "Note",
           "type": "modifyObject"
         }
       ],
       "parameters": {
         "objectToModifyParameter": {
           "dataType": {
-            "objectApiName": "NoteRecord",
-            "objectTypeApiName": "NoteRecord",
+            "objectApiName": "Note",
+            "objectTypeApiName": "Note",
             "type": "object"
           },
           "description": "",
@@ -1474,15 +1474,15 @@
       "displayName": "Unarchive",
       "operations": [
         {
-          "objectTypeApiName": "NoteRecord",
+          "objectTypeApiName": "Note",
           "type": "modifyObject"
         }
       ],
       "parameters": {
         "objectToModifyParameter": {
           "dataType": {
-            "objectApiName": "NoteRecord",
-            "objectTypeApiName": "NoteRecord",
+            "objectApiName": "Note",
+            "objectTypeApiName": "Note",
             "type": "object"
           },
           "description": "",
@@ -1663,7 +1663,7 @@
       "displayName": "Edit note",
       "operations": [
         {
-          "objectTypeApiName": "NoteRecord",
+          "objectTypeApiName": "Note",
           "type": "modifyObject"
         }
       ],
@@ -1687,8 +1687,8 @@
         },
         "objectToModifyParameter": {
           "dataType": {
-            "objectApiName": "NoteRecord",
-            "objectTypeApiName": "NoteRecord",
+            "objectApiName": "Note",
+            "objectTypeApiName": "Note",
             "type": "object"
           },
           "description": "",
@@ -1850,8 +1850,8 @@
           "cardinality": "ONE",
           "displayName": "note",
           "foreignKeyPropertyApiName": "noteId",
-          "linkTypeRid": "ri.NoteRecord.memo-note-checklist.Checklist",
-          "objectTypeApiName": "NoteRecord",
+          "linkTypeRid": "ri.Note.memo-note-checklist.Checklist",
+          "objectTypeApiName": "Note",
           "status": "ACTIVE"
         },
         {
@@ -2181,6 +2181,204 @@
       },
       "sharedPropertyTypeMapping": {}
     },
+    "Note": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "pins",
+          "cardinality": "MANY",
+          "displayName": "pins",
+          "linkTypeRid": "ri.Note.memo-note-pins.NotePin",
+          "objectTypeApiName": "NotePin",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "labels",
+          "cardinality": "MANY",
+          "displayName": "labels",
+          "linkTypeRid": "ri.Note.memo-note-labels.NoteLabel",
+          "objectTypeApiName": "NoteLabel",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "checklists",
+          "cardinality": "MANY",
+          "displayName": "checklists",
+          "linkTypeRid": "ri.Note.memo-note-checklist.Checklist",
+          "objectTypeApiName": "Checklist",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "reminders",
+          "cardinality": "MANY",
+          "displayName": "reminders",
+          "linkTypeRid": "ri.Note.memo-note-reminders.Reminder",
+          "objectTypeApiName": "Reminder",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "shares",
+          "cardinality": "MANY",
+          "displayName": "shares",
+          "linkTypeRid": "ri.Note.memo-note-shares.NoteShare",
+          "objectTypeApiName": "NoteShare",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "Note",
+        "datasources": [],
+        "description": "A note. Text or checklist, with a color, and in one of three places: active, archive or trash. Its title is derived from the first non-blank line of the body, never stored as input.",
+        "displayName": "Note",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "noteId",
+        "properties": {
+          "archivedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ArchivedAt",
+            "rid": "ri.Note.archivedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "body": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Body",
+            "rid": "ri.Note.body",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "color": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Color",
+            "rid": "ri.Note.color",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.Note.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "derivedTitle": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DerivedTitle",
+            "rid": "ri.Note.derivedTitle",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "kind": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Kind",
+            "rid": "ri.Note.kind",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "noteId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "NoteId",
+            "rid": "ri.Note.noteId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ownerHandle": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OwnerHandle",
+            "rid": "ri.Note.ownerHandle",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "state": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "State",
+            "rid": "ri.Note.state",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "trashedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "TrashedAt",
+            "rid": "ri.Note.trashedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.Note.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.Note",
+        "status": "ACTIVE",
+        "titleProperty": "derivedTitle"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
     "NoteLabel": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {},
@@ -2190,8 +2388,8 @@
           "cardinality": "ONE",
           "displayName": "note",
           "foreignKeyPropertyApiName": "noteId",
-          "linkTypeRid": "ri.NoteRecord.memo-note-labels.NoteLabel",
-          "objectTypeApiName": "NoteRecord",
+          "linkTypeRid": "ri.Note.memo-note-labels.NoteLabel",
+          "objectTypeApiName": "Note",
           "status": "ACTIVE"
         },
         {
@@ -2282,8 +2480,8 @@
           "cardinality": "ONE",
           "displayName": "note",
           "foreignKeyPropertyApiName": "noteId",
-          "linkTypeRid": "ri.NoteRecord.memo-note-pins.NotePin",
-          "objectTypeApiName": "NoteRecord",
+          "linkTypeRid": "ri.Note.memo-note-pins.NotePin",
+          "objectTypeApiName": "Note",
           "status": "ACTIVE"
         }
       ],
@@ -2356,204 +2554,6 @@
       },
       "sharedPropertyTypeMapping": {}
     },
-    "NoteRecord": {
-      "implementsInterfaces": [],
-      "implementsInterfaces2": {},
-      "linkTypes": [
-        {
-          "apiName": "pins",
-          "cardinality": "MANY",
-          "displayName": "pins",
-          "linkTypeRid": "ri.NoteRecord.memo-note-pins.NotePin",
-          "objectTypeApiName": "NotePin",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "labels",
-          "cardinality": "MANY",
-          "displayName": "labels",
-          "linkTypeRid": "ri.NoteRecord.memo-note-labels.NoteLabel",
-          "objectTypeApiName": "NoteLabel",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "checklists",
-          "cardinality": "MANY",
-          "displayName": "checklists",
-          "linkTypeRid": "ri.NoteRecord.memo-note-checklist.Checklist",
-          "objectTypeApiName": "Checklist",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "reminders",
-          "cardinality": "MANY",
-          "displayName": "reminders",
-          "linkTypeRid": "ri.NoteRecord.memo-note-reminders.Reminder",
-          "objectTypeApiName": "Reminder",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "shares",
-          "cardinality": "MANY",
-          "displayName": "shares",
-          "linkTypeRid": "ri.NoteRecord.memo-note-shares.NoteShare",
-          "objectTypeApiName": "NoteShare",
-          "status": "ACTIVE"
-        }
-      ],
-      "objectType": {
-        "aliases": [],
-        "apiName": "NoteRecord",
-        "datasources": [],
-        "description": "A note. Text or checklist, with a color, and in one of three places: active, archive or trash. Its title is derived from the first non-blank line of the body, never stored as input.",
-        "displayName": "Note",
-        "icon": {
-          "color": "#2D72D2",
-          "name": "cube",
-          "type": "blueprint"
-        },
-        "pluralDisplayName": "",
-        "primaryKey": "noteId",
-        "properties": {
-          "archivedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "ArchivedAt",
-            "rid": "ri.NoteRecord.archivedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "body": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "Body",
-            "rid": "ri.NoteRecord.body",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "color": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "Color",
-            "rid": "ri.NoteRecord.color",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "createdAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "CreatedAt",
-            "rid": "ri.NoteRecord.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "derivedTitle": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DerivedTitle",
-            "rid": "ri.NoteRecord.derivedTitle",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "kind": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "Kind",
-            "rid": "ri.NoteRecord.kind",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "noteId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "NoteId",
-            "rid": "ri.NoteRecord.noteId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "ownerHandle": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "OwnerHandle",
-            "rid": "ri.NoteRecord.ownerHandle",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "state": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "State",
-            "rid": "ri.NoteRecord.state",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "trashedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "TrashedAt",
-            "rid": "ri.NoteRecord.trashedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "updatedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "UpdatedAt",
-            "rid": "ri.NoteRecord.updatedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          }
-        },
-        "rid": "ri.NoteRecord",
-        "status": "ACTIVE",
-        "titleProperty": "derivedTitle"
-      },
-      "sharedPropertyTypeMapping": {}
-    },
     "NoteShare": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {},
@@ -2563,8 +2563,8 @@
           "cardinality": "ONE",
           "displayName": "note",
           "foreignKeyPropertyApiName": "noteId",
-          "linkTypeRid": "ri.NoteRecord.memo-note-shares.NoteShare",
-          "objectTypeApiName": "NoteRecord",
+          "linkTypeRid": "ri.Note.memo-note-shares.NoteShare",
+          "objectTypeApiName": "Note",
           "status": "ACTIVE"
         },
         {
@@ -2796,8 +2796,8 @@
           "cardinality": "ONE",
           "displayName": "note",
           "foreignKeyPropertyApiName": "noteId",
-          "linkTypeRid": "ri.NoteRecord.memo-note-reminders.Reminder",
-          "objectTypeApiName": "NoteRecord",
+          "linkTypeRid": "ri.Note.memo-note-reminders.Reminder",
+          "objectTypeApiName": "Note",
           "status": "ACTIVE"
         },
         {

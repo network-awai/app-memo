@@ -1,7 +1,7 @@
 {
   "ontology": {
     "objectTypes": {
-      "NoteRecord": {
+      "Note": {
         "objectType": {
           "displayMetadata": {
             "description": "A note. Text or checklist, with a color, and in one of three places: active, archive or trash. Its title is derived from the first non-blank line of the body, never stored as input.",
@@ -336,7 +336,7 @@
             }
           },
           "titlePropertyTypeRid": "derivedTitle",
-          "apiName": "NoteRecord",
+          "apiName": "Note",
           "status": {
             "type": "active",
             "active": {}
@@ -347,11 +347,11 @@
         },
         "datasources": [
           {
-            "datasourceName": "NoteRecord",
+            "datasourceName": "Note",
             "datasource": {
               "type": "datasetV2",
               "datasetV2": {
-                "datasetRid": "NoteRecord",
+                "datasetRid": "Note",
                 "propertyMapping": {
                   "noteId": {
                     "type": "column",
@@ -2384,7 +2384,7 @@
                 "typeClasses": []
               },
               "objectTypeRidManySide": "NotePin",
-              "objectTypeRidOneSide": "NoteRecord",
+              "objectTypeRidOneSide": "Note",
               "oneToManyLinkMetadata": {
                 "apiName": "pins",
                 "displayMetadata": {
@@ -2399,7 +2399,7 @@
                 {
                   "from": {
                     "apiName": "noteId",
-                    "object": "NoteRecord"
+                    "object": "Note"
                   },
                   "to": {
                     "apiName": "noteId",
@@ -2438,7 +2438,7 @@
                 "typeClasses": []
               },
               "objectTypeRidManySide": "NoteLabel",
-              "objectTypeRidOneSide": "NoteRecord",
+              "objectTypeRidOneSide": "Note",
               "oneToManyLinkMetadata": {
                 "apiName": "labels",
                 "displayMetadata": {
@@ -2453,7 +2453,7 @@
                 {
                   "from": {
                     "apiName": "noteId",
-                    "object": "NoteRecord"
+                    "object": "Note"
                   },
                   "to": {
                     "apiName": "noteId",
@@ -2546,7 +2546,7 @@
                 "typeClasses": []
               },
               "objectTypeRidManySide": "Checklist",
-              "objectTypeRidOneSide": "NoteRecord",
+              "objectTypeRidOneSide": "Note",
               "oneToManyLinkMetadata": {
                 "apiName": "checklists",
                 "displayMetadata": {
@@ -2561,7 +2561,7 @@
                 {
                   "from": {
                     "apiName": "noteId",
-                    "object": "NoteRecord"
+                    "object": "Note"
                   },
                   "to": {
                     "apiName": "noteId",
@@ -2654,7 +2654,7 @@
                 "typeClasses": []
               },
               "objectTypeRidManySide": "Reminder",
-              "objectTypeRidOneSide": "NoteRecord",
+              "objectTypeRidOneSide": "Note",
               "oneToManyLinkMetadata": {
                 "apiName": "reminders",
                 "displayMetadata": {
@@ -2669,7 +2669,7 @@
                 {
                   "from": {
                     "apiName": "noteId",
-                    "object": "NoteRecord"
+                    "object": "Note"
                   },
                   "to": {
                     "apiName": "noteId",
@@ -2708,7 +2708,7 @@
                 "typeClasses": []
               },
               "objectTypeRidManySide": "NoteShare",
-              "objectTypeRidOneSide": "NoteRecord",
+              "objectTypeRidOneSide": "Note",
               "oneToManyLinkMetadata": {
                 "apiName": "shares",
                 "displayMetadata": {
@@ -2723,7 +2723,7 @@
                 {
                   "from": {
                     "apiName": "noteId",
-                    "object": "NoteRecord"
+                    "object": "Note"
                   },
                   "to": {
                     "apiName": "noteId",
@@ -2863,7 +2863,7 @@
                 {
                   "type": "addObjectRule",
                   "addObjectRule": {
-                    "objectTypeId": "NoteRecord",
+                    "objectTypeId": "Note",
                     "propertyValues": {
                       "noteId": {
                         "type": "parameterId",
@@ -3313,7 +3313,7 @@
             "entities": {
               "affectedInterfaceTypes": [],
               "affectedObjectTypes": [
-                "NoteRecord"
+                "Note"
               ],
               "affectedLinkTypes": [],
               "typeGroups": []
@@ -3506,7 +3506,7 @@
                 "type": {
                   "type": "objectReference",
                   "objectReference": {
-                    "objectTypeId": "NoteRecord"
+                    "objectTypeId": "Note"
                   }
                 },
                 "displayMetadata": {
@@ -3548,7 +3548,7 @@
             "entities": {
               "affectedInterfaceTypes": [],
               "affectedObjectTypes": [
-                "NoteRecord"
+                "Note"
               ],
               "affectedLinkTypes": [],
               "typeGroups": []
@@ -3822,7 +3822,7 @@
                 "type": {
                   "type": "objectReference",
                   "objectReference": {
-                    "objectTypeId": "NoteRecord"
+                    "objectTypeId": "Note"
                   }
                 },
                 "displayMetadata": {
@@ -3864,7 +3864,7 @@
             "entities": {
               "affectedInterfaceTypes": [],
               "affectedObjectTypes": [
-                "NoteRecord"
+                "Note"
               ],
               "affectedLinkTypes": [],
               "typeGroups": []
@@ -4108,7 +4108,7 @@
                 "type": {
                   "type": "objectReference",
                   "objectReference": {
-                    "objectTypeId": "NoteRecord"
+                    "objectTypeId": "Note"
                   }
                 },
                 "displayMetadata": {
@@ -4162,7 +4162,7 @@
             "entities": {
               "affectedInterfaceTypes": [],
               "affectedObjectTypes": [
-                "NoteRecord"
+                "Note"
               ],
               "affectedLinkTypes": [],
               "typeGroups": []
@@ -4366,7 +4366,7 @@
                 "type": {
                   "type": "objectReference",
                   "objectReference": {
-                    "objectTypeId": "NoteRecord"
+                    "objectTypeId": "Note"
                   }
                 },
                 "displayMetadata": {
@@ -4408,7 +4408,7 @@
             "entities": {
               "affectedInterfaceTypes": [],
               "affectedObjectTypes": [
-                "NoteRecord"
+                "Note"
               ],
               "affectedLinkTypes": [],
               "typeGroups": []
@@ -4652,7 +4652,7 @@
                 "type": {
                   "type": "objectReference",
                   "objectReference": {
-                    "objectTypeId": "NoteRecord"
+                    "objectTypeId": "Note"
                   }
                 },
                 "displayMetadata": {
@@ -4706,7 +4706,7 @@
             "entities": {
               "affectedInterfaceTypes": [],
               "affectedObjectTypes": [
-                "NoteRecord"
+                "Note"
               ],
               "affectedLinkTypes": [],
               "typeGroups": []
@@ -4910,7 +4910,7 @@
                 "type": {
                   "type": "objectReference",
                   "objectReference": {
-                    "objectTypeId": "NoteRecord"
+                    "objectTypeId": "Note"
                   }
                 },
                 "displayMetadata": {
@@ -4952,7 +4952,7 @@
             "entities": {
               "affectedInterfaceTypes": [],
               "affectedObjectTypes": [
-                "NoteRecord"
+                "Note"
               ],
               "affectedLinkTypes": [],
               "typeGroups": []
@@ -5060,7 +5060,7 @@
                 "type": {
                   "type": "objectReference",
                   "objectReference": {
-                    "objectTypeId": "NoteRecord"
+                    "objectTypeId": "Note"
                   }
                 },
                 "displayMetadata": {
@@ -5078,7 +5078,7 @@
             "entities": {
               "affectedInterfaceTypes": [],
               "affectedObjectTypes": [
-                "NoteRecord"
+                "Note"
               ],
               "affectedLinkTypes": [],
               "typeGroups": []

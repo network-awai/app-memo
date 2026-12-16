@@ -1,6 +1,6 @@
 // In-process OSDK runtime: the generated SDK client plus the IR executor (ontology-runtime.mts)
 // with this app's domain rules, Functions and the Green-Cross / Credential Cards guards.
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { createClient, type Client } from "@osdk/client";
 import {
@@ -75,7 +75,7 @@ export function createDomainOsdkRuntime() {
 
 export function getSchemaSummary() {
   const ir = readIr("ontology.json");
-  const meta = readIr("repo-meta/ontology.json");
+  const meta = existsSync(join(osdkDir, "repo-meta", "ontology.json")) ? readIr("repo-meta/ontology.json") : { ontology: { objectTypes: {} } };
   return {
     repo: REPO_FULL_NAME,
     ontologyRid: ONTOLOGY_RID,

@@ -7,7 +7,7 @@ import type {
   ApplyBatchActionOptions,
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
-import type { NoteRecord } from '../objects/NoteRecord.js';
+import type { Note } from '../objects/Note.js';
 
 export namespace updateNote {
   // Represents the definition of the parameters for the action
@@ -22,7 +22,7 @@ export namespace updateNote {
       displayName: 'Modify object';
       multiplicity: false;
       nullable: false;
-      type: ActionMetadata.DataType.Object<NoteRecord>;
+      type: ActionMetadata.DataType.Object<Note>;
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -38,7 +38,7 @@ export namespace updateNote {
   export interface Params {
     readonly body: ActionParam.PrimitiveType<'string'>;
 
-    readonly objectToModifyParameter: ActionParam.ObjectType<NoteRecord>;
+    readonly objectToModifyParameter: ActionParam.ObjectType<Note>;
 
     readonly updatedAt: ActionParam.PrimitiveType<'timestamp'>;
   }
@@ -63,7 +63,7 @@ export namespace updateNote {
 /**
  * memo.note.update: change the body of a note that is not in the trash (the title follows the first line).
  * @param {ActionParam.PrimitiveType<"string">} body
- * @param {ActionParam.ObjectType<NoteRecord>} objectToModifyParameter
+ * @param {ActionParam.ObjectType<Note>} objectToModifyParameter
  * @param {ActionParam.PrimitiveType<"timestamp">} updatedAt
  */
 export interface updateNote extends ActionDefinition<updateNote.Signatures> {
@@ -72,7 +72,7 @@ export interface updateNote extends ActionDefinition<updateNote.Signatures> {
     description: 'memo.note.update: change the body of a note that is not in the trash (the title follows the first line).';
     displayName: 'Edit note';
     modifiedEntities: {
-      NoteRecord: {
+      Note: {
         created: false;
         modified: true;
       };

@@ -7,7 +7,7 @@ import type {
   ApplyBatchActionOptions,
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
-import type { NoteRecord } from '../objects/NoteRecord.js';
+import type { Note } from '../objects/Note.js';
 
 export namespace deleteNoteForever {
   // Represents the definition of the parameters for the action
@@ -16,7 +16,7 @@ export namespace deleteNoteForever {
       displayName: 'Delete object';
       multiplicity: false;
       nullable: false;
-      type: ActionMetadata.DataType.Object<NoteRecord>;
+      type: ActionMetadata.DataType.Object<Note>;
     };
   };
 
@@ -24,7 +24,7 @@ export namespace deleteNoteForever {
    * memo.note.delete: delete a trashed note for good (only from the trash, only without pins, labels, checklist, reminders or shares left).
    */
   export interface Params {
-    readonly objectToDeleteParameter: ActionParam.ObjectType<NoteRecord>;
+    readonly objectToDeleteParameter: ActionParam.ObjectType<Note>;
   }
 
   // Represents a fqn of the action
@@ -46,7 +46,7 @@ export namespace deleteNoteForever {
 
 /**
  * memo.note.delete: delete a trashed note for good (only from the trash, only without pins, labels, checklist, reminders or shares left).
- * @param {ActionParam.ObjectType<NoteRecord>} objectToDeleteParameter
+ * @param {ActionParam.ObjectType<Note>} objectToDeleteParameter
  */
 export interface deleteNoteForever extends ActionDefinition<deleteNoteForever.Signatures> {
   __DefinitionMetadata?: {

@@ -7,7 +7,7 @@ import type {
   ApplyBatchActionOptions,
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
-import type { NoteRecord } from '../objects/NoteRecord.js';
+import type { Note } from '../objects/Note.js';
 
 export namespace setNoteColor {
   // Represents the definition of the parameters for the action
@@ -22,7 +22,7 @@ export namespace setNoteColor {
       displayName: 'Modify object';
       multiplicity: false;
       nullable: false;
-      type: ActionMetadata.DataType.Object<NoteRecord>;
+      type: ActionMetadata.DataType.Object<Note>;
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -38,7 +38,7 @@ export namespace setNoteColor {
   export interface Params {
     readonly color: ActionParam.PrimitiveType<'string'>;
 
-    readonly objectToModifyParameter: ActionParam.ObjectType<NoteRecord>;
+    readonly objectToModifyParameter: ActionParam.ObjectType<Note>;
 
     readonly updatedAt: ActionParam.PrimitiveType<'timestamp'>;
   }
@@ -63,7 +63,7 @@ export namespace setNoteColor {
 /**
  * memo.note.color: set the background color.
  * @param {ActionParam.PrimitiveType<"string">} color
- * @param {ActionParam.ObjectType<NoteRecord>} objectToModifyParameter
+ * @param {ActionParam.ObjectType<Note>} objectToModifyParameter
  * @param {ActionParam.PrimitiveType<"timestamp">} updatedAt
  */
 export interface setNoteColor extends ActionDefinition<setNoteColor.Signatures> {
@@ -72,7 +72,7 @@ export interface setNoteColor extends ActionDefinition<setNoteColor.Signatures> 
     description: 'memo.note.color: set the background color.';
     displayName: 'Change color';
     modifiedEntities: {
-      NoteRecord: {
+      Note: {
         created: false;
         modified: true;
       };

@@ -2,7 +2,8 @@
 //
 // Shared by the Awai standard apps. It reads the action types from the IR itself, so the
 // declared parameter types, required flags and allowed values cannot drift from the ontology:
-//   - create actions (addObjectRule)     need a new primary key
+//   - create actions (addObjectRule)     need a new primary key, unless listed as upserts
+//     (save-style actions that replace the object with the same primary key)
 //   - modify actions (modifyObjectRule)  need an existing object (objectToModifyParameter)
 //   - delete actions (deleteObjectRule)  need an existing object (objectToDeleteParameter)
 // Every action must also have a domain rule (fail-closed when one is missing). A rule throws
@@ -60,6 +61,7 @@ export interface RuleContext {
   /** The object a modify or delete action targets. */
   readonly target?: Row;
 }
+// For an upsert, `target` is the object being replaced (undefined on first save).
 export type DomainRule = (params: Params, view: StoreView, ctx: RuleContext) => Row | void;
 
 export type ActionResult =
@@ -178,13 +180,16 @@ function checkParam(spec: ParamSpec, value: unknown): void {
   }
 }
 
-export function createOntologyStore(ir: Ir, rules: Readonly<Record<string, DomainRule>>) {
+export function createOntologyStore(ir: Ir, rules: Readonly<Record<string, DomainRule>>, opts: { upsert?: readonly string[] } = {}) {
+  const upsert = new Set(opts.upsert ?? []);
   const objects = loadObjectSpecs(ir);
   const actions = loadActionSpecs(ir);
   const missing = Object.keys(actions).filter((a) => typeof rules[a] !== "function");
   if (missing.length) throw new Error(`Actions without a domain rule (fail-closed): ${missing.join(", ")}`);
   const extra = Object.keys(rules).filter((a) => !(a in actions));
   if (extra.length) throw new Error(`Domain rules for undeclared actions: ${extra.join(", ")}`);
+  const badUpsert = [...upsert].filter((a) => actions[a]?.kind !== "create");
+  if (badUpsert.length) throw new Error(`Upserts must be create actions: ${badUpsert.join(", ")}`);
 
   const data = new Map<string, Map<string, Row>>(Object.keys(objects).map((k) => [k, new Map()]));
   const view: StoreView = {
@@ -209,7 +214,10 @@ export function createOntologyStore(ir: Ir, rules: Readonly<Record<string, Domai
       if (spec.kind === "create") {
         pk = String(params[spec.propertyValues[object.primaryKey] ?? object.primaryKey] ?? "");
         if (!pk) fail("PRIMARY_KEY_REQUIRED");
-        if (store.has(pk)) fail("DUPLICATE_PRIMARY_KEY");
+        if (store.has(pk)) {
+          if (!upsert.has(apiName)) fail("DUPLICATE_PRIMARY_KEY");
+          target = store.get(pk);
+        }
       } else {
         pk = String(params[spec.objectParam!] ?? "");
         target = store.get(pk);
@@ -224,6 +232,7 @@ export function createOntologyStore(ir: Ir, rules: Readonly<Record<string, Domai
       }
       const values: Row = {};
       for (const [prop, paramId] of Object.entries(spec.propertyValues)) if (params[paramId] !== undefined) values[prop] = params[paramId];
+      // Modify and upsert merge onto the existing object; a plain create starts empty.
       const record: Row = { ...(target ?? {}), ...values, ...derived, [object.primaryKey]: pk };
       store.set(pk, record);
       return { ok: true, mode: opts.mode, kind: spec.kind, objectType: spec.objectType, primaryKey: pk, record: { ...record } };

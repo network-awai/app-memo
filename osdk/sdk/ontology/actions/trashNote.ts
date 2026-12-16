@@ -7,7 +7,7 @@ import type {
   ApplyBatchActionOptions,
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
-import type { NoteRecord } from '../objects/NoteRecord.js';
+import type { Note } from '../objects/Note.js';
 
 export namespace trashNote {
   // Represents the definition of the parameters for the action
@@ -16,7 +16,7 @@ export namespace trashNote {
       displayName: 'Modify object';
       multiplicity: false;
       nullable: false;
-      type: ActionMetadata.DataType.Object<NoteRecord>;
+      type: ActionMetadata.DataType.Object<Note>;
     };
     state: {
       displayName: 'State';
@@ -42,7 +42,7 @@ export namespace trashNote {
    * memo.note.trash: move a note to the trash; it is deleted for good 7 days later.
    */
   export interface Params {
-    readonly objectToModifyParameter: ActionParam.ObjectType<NoteRecord>;
+    readonly objectToModifyParameter: ActionParam.ObjectType<Note>;
 
     readonly state: ActionParam.PrimitiveType<'string'>;
 
@@ -70,7 +70,7 @@ export namespace trashNote {
 
 /**
  * memo.note.trash: move a note to the trash; it is deleted for good 7 days later.
- * @param {ActionParam.ObjectType<NoteRecord>} objectToModifyParameter
+ * @param {ActionParam.ObjectType<Note>} objectToModifyParameter
  * @param {ActionParam.PrimitiveType<"string">} state
  * @param {ActionParam.PrimitiveType<"timestamp">} trashedAt
  * @param {ActionParam.PrimitiveType<"timestamp">} updatedAt
@@ -81,7 +81,7 @@ export interface trashNote extends ActionDefinition<trashNote.Signatures> {
     description: 'memo.note.trash: move a note to the trash; it is deleted for good 7 days later.';
     displayName: 'Delete (move to trash)';
     modifiedEntities: {
-      NoteRecord: {
+      Note: {
         created: false;
         modified: true;
       };

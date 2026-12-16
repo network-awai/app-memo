@@ -19,7 +19,7 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace NoteRecord {
+export namespace Note {
   export type PropertyKeys =
     | 'archivedAt'
     | 'body'
@@ -111,33 +111,33 @@ export namespace NoteRecord {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<NoteRecord, NoteRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Note, Note.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof NoteRecord.Props = keyof NoteRecord.Props,
-  > = $Osdk.Instance<NoteRecord, OPTIONS, K>;
+    K extends keyof Note.Props = keyof Note.Props,
+  > = $Osdk.Instance<Note, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof NoteRecord.Props = keyof NoteRecord.Props,
+    K extends keyof Note.Props = keyof Note.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface NoteRecord extends $ObjectTypeDefinition {
+export interface Note extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'NoteRecord';
+  apiName: 'Note';
   primaryKeyApiName: 'noteId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: NoteRecord.ObjectSet;
-    props: NoteRecord.Props;
-    linksType: NoteRecord.Links;
-    strictProps: NoteRecord.StrictProps;
+    objectSet: Note.ObjectSet;
+    props: Note.Props;
+    linksType: Note.Links;
+    strictProps: Note.StrictProps;
     requiredProps: 'noteId';
-    apiName: 'NoteRecord';
+    apiName: 'Note';
     description: 'A note. Text or checklist, with a color, and in one of three places: active, archive or trash. Its title is derived from the first non-blank line of the body, never stored as input.';
     displayName: 'Note';
     icon: {
@@ -226,7 +226,7 @@ export interface NoteRecord extends $ObjectTypeDefinition {
        */
       updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.NoteRecord';
+    rid: 'ri.Note';
     status: 'ACTIVE';
     titleProperty: 'derivedTitle';
     type: 'object';
@@ -234,13 +234,13 @@ export interface NoteRecord extends $ObjectTypeDefinition {
   };
 }
 
-export const NoteRecord = {
+export const Note = {
   type: 'object',
-  apiName: 'NoteRecord',
+  apiName: 'Note',
   osdkMetadata: $osdkMetadata,
   primaryKeyApiName: 'noteId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.NoteRecord',
+    rid: 'ri.Note',
   },
-} satisfies NoteRecord & { internalDoNotUseMetadata: { rid: string } } as NoteRecord;
+} satisfies Note & { internalDoNotUseMetadata: { rid: string } } as Note;

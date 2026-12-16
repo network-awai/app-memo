@@ -32,7 +32,7 @@ user data:
 
 | Object type | What it is |
 |---|---|
-| `NoteRecord` (Note) | A text or checklist note: color, active / archived / trashed, derived title. |
+| `Note` | A text or checklist note: color, active / archived / trashed, derived title. |
 | `NotePin` | A pin; unpinning deletes it. |
 | `Label`, `NoteLabel` | User labels and which notes carry them. |
 | `Checklist`, `ChecklistItem` | The checklist of a checklist note and its items (one indent level). |

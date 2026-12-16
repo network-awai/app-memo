@@ -1,10 +1,10 @@
 // Query types (Functions) for Memo: the questions the Keep-style UI asks of the store.
 import { defineQuery, ms, type QueryType, type Row, type StoreView } from "./ontology-runtime.mts";
 
-const NOTE = { type: "object", objectType: "NoteRecord" } as const;
+const NOTE = { type: "object", objectType: "Note" } as const;
 const listOf = <T,>(of: T) => ({ type: "list", of }) as const;
 const byUpdatedDesc = (a: Row, b: Row) => ms(b.updatedAt) - ms(a.updatedAt) || String(a.noteId).localeCompare(String(b.noteId));
-const ownNotes = (v: StoreView, owner: unknown) => v.list("NoteRecord").filter((n) => n.ownerHandle === owner);
+const ownNotes = (v: StoreView, owner: unknown) => v.list("Note").filter((n) => n.ownerHandle === owner);
 
 export const notesByLabel = defineQuery({
   apiName: "notesByLabel",
@@ -18,7 +18,7 @@ export const notesByLabel = defineQuery({
   run(v, p: { labelId: string; includeArchived?: boolean }) {
     const ids = new Set(v.list("NoteLabel").filter((x) => x.labelId === p.labelId).map((x) => x.noteId));
     return v
-      .list("NoteRecord")
+      .list("Note")
       .filter((n) => ids.has(n.noteId) && (n.state === "active" || (p.includeArchived === true && n.state === "archived")))
       .sort(byUpdatedDesc);
   },
@@ -53,7 +53,7 @@ export const remindersDue = defineQuery({
     return v
       .list("Reminder")
       .filter((r) => r.ownerHandle === p.ownerHandle && r.state === "scheduled" && ms(r.remindAt) <= until)
-      .filter((r) => v.get("NoteRecord", String(r.noteId))?.state !== "trashed")
+      .filter((r) => v.get("Note", String(r.noteId))?.state !== "trashed")
       .sort((a, b) => ms(a.remindAt) - ms(b.remindAt) || String(a.reminderId).localeCompare(String(b.reminderId)));
   },
 });

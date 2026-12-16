@@ -28,6 +28,12 @@
     (:properties [:app-memo/label-id :app-memo/owner-handle :app-memo/name :app-memo/created-at :app-memo/updated-at])
     (:meaning "A user-defined label. Names are unique per owner, compared case-insensitively."))
 
+  (class :app-memo/Note
+    (:extends [:kotoba/Resource])
+    (:primary-key :app-memo/note-id)
+    (:properties [:app-memo/note-id :app-memo/owner-handle :app-memo/derived-title :app-memo/body :app-memo/kind :app-memo/color :app-memo/state :app-memo/created-at :app-memo/updated-at :app-memo/archived-at :app-memo/trashed-at])
+    (:meaning "A note. Text or checklist, with a color, and in one of three places: active, archive or trash. Its title is derived from the first non-blank line of the body, never stored as input."))
+
   (class :app-memo/NoteLabel
     (:extends [:kotoba/Resource])
     (:primary-key :app-memo/note-label-id)
@@ -39,12 +45,6 @@
     (:primary-key :app-memo/pin-id)
     (:properties [:app-memo/pin-id :app-memo/note-id :app-memo/owner-handle :app-memo/pinned-at])
     (:meaning "Pins a note to the top of the list. Pinning is a view decision, not a sort key; unpinning deletes the pin."))
-
-  (class :app-memo/NoteRecord
-    (:extends [:kotoba/Resource])
-    (:primary-key :app-memo/note-id)
-    (:properties [:app-memo/note-id :app-memo/owner-handle :app-memo/derived-title :app-memo/body :app-memo/kind :app-memo/color :app-memo/state :app-memo/created-at :app-memo/updated-at :app-memo/archived-at :app-memo/trashed-at])
-    (:meaning "A note. Text or checklist, with a color, and in one of three places: active, archive or trash. Its title is derived from the first non-blank line of the body, never stored as input."))
 
   (class :app-memo/NoteShare
     (:extends [:kotoba/Resource])
@@ -67,23 +67,23 @@
     (:cardinality :one-to-many))
 
   (relation :app-memo/memo-note-checklist
-    (:domain :NoteRecord) (:range :Checklist)
+    (:domain :Note) (:range :Checklist)
     (:cardinality :one-to-many))
 
   (relation :app-memo/memo-note-labels
-    (:domain :NoteRecord) (:range :NoteLabel)
+    (:domain :Note) (:range :NoteLabel)
     (:cardinality :one-to-many))
 
   (relation :app-memo/memo-note-pins
-    (:domain :NoteRecord) (:range :NotePin)
+    (:domain :Note) (:range :NotePin)
     (:cardinality :one-to-many))
 
   (relation :app-memo/memo-note-reminders
-    (:domain :NoteRecord) (:range :Reminder)
+    (:domain :Note) (:range :Reminder)
     (:cardinality :one-to-many))
 
   (relation :app-memo/memo-note-shares
-    (:domain :NoteRecord) (:range :NoteShare)
+    (:domain :Note) (:range :NoteShare)
     (:cardinality :one-to-many))
 
   (relation :app-memo/memo-reminder-calendar-event

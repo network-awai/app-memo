@@ -7,7 +7,7 @@ import { assertNoContactData, fail, ms, type DomainRule, type Row, type StoreVie
 export const TRASH_RETENTION_DAYS = 7;
 const DAY = 24 * 60 * 60 * 1000;
 
-const noteOf = (v: StoreView, id: unknown): Row => v.get("NoteRecord", String(id)) ?? fail("NOTE_NOT_FOUND");
+const noteOf = (v: StoreView, id: unknown): Row => v.get("Note", String(id)) ?? fail("NOTE_NOT_FOUND");
 const notTrashed = (n: Row) => {
   if (n.state === "trashed") fail("NOTE_IN_TRASH");
 };

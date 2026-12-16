@@ -103,7 +103,7 @@ export interface createNote extends ActionDefinition<createNote.Signatures> {
     description: 'memo.note.create: create a text or checklist note in the active list.';
     displayName: 'Create note';
     modifiedEntities: {
-      NoteRecord: {
+      Note: {
         created: true;
         modified: false;
       };

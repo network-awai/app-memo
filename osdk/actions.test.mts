@@ -38,7 +38,7 @@ function world(): Rt {
 describe("Memo actions", () => {
   it("create-note", () => {
     const rt = world();
-    assert.equal(rt.view.get("NoteRecord", "n1")?.state, "active");
+    assert.equal(rt.view.get("Note", "n1")?.state, "active");
     rejects(rt, "create-note", { noteId: "n1", ownerHandle: OWNER, body: "x", kind: "text", color: "default", createdAt: T0 }, "DUPLICATE_PRIMARY_KEY");
     rejects(rt, "create-note", { noteId: "n9", ownerHandle: OWNER, kind: "text", color: "default", createdAt: T0 }, "NOTE_EMPTY");
     rejects(rt, "create-note", { noteId: "n9", ownerHandle: OWNER, body: "x", kind: "text", color: "magenta", createdAt: T0 }, "PARAM_NOT_ALLOWED:color");
@@ -47,9 +47,9 @@ describe("Memo actions", () => {
   });
   it("update-note", () => {
     const rt = world();
-    assert.equal(rt.view.get("NoteRecord", "n1")?.derivedTitle, "Groceries");
+    assert.equal(rt.view.get("Note", "n1")?.derivedTitle, "Groceries");
     ok(rt, "update-note", { objectToModifyParameter: "n1", body: "\n  Shopping \nmilk, eggs", updatedAt: T1 });
-    assert.equal(rt.view.get("NoteRecord", "n1")?.derivedTitle, "Shopping");
+    assert.equal(rt.view.get("Note", "n1")?.derivedTitle, "Shopping");
     rejects(rt, "update-note", { objectToModifyParameter: "n1", body: "  ", updatedAt: T1 }, "NOTE_EMPTY");
     rejects(rt, "update-note", { objectToModifyParameter: "n1", updatedAt: T1 }, "PARAM_REQUIRED:body");
     rejects(rt, "update-note", { objectToModifyParameter: "nx", body: "x", updatedAt: T1 }, "OBJECT_NOT_FOUND");
@@ -82,7 +82,7 @@ describe("Memo actions", () => {
     rejects(rt, "delete-note-forever", { objectToDeleteParameter: "n1" }, "NOTE_HAS_NOTELABEL");
     ok(rt, "remove-note-label", { objectToDeleteParameter: "nl1" });
     ok(rt, "delete-note-forever", { objectToDeleteParameter: "n1" });
-    assert.equal(rt.view.get("NoteRecord", "n1"), undefined);
+    assert.equal(rt.view.get("Note", "n1"), undefined);
   });
   it("pin-note / unpin-note", () => {
     const rt = world();
@@ -172,7 +172,7 @@ describe("Memo actions", () => {
     const rt = createDomainOsdkRuntime();
     const p = { noteId: "n1", ownerHandle: OWNER, body: "x", kind: "text", color: "default", createdAt: T0 };
     assert.equal(rt.apply("create-note", p, { mode: "VALIDATE_ONLY", now: NOW }).ok, true);
-    assert.equal(rt.view.list("NoteRecord").length, 0);
+    assert.equal(rt.view.list("Note").length, 0);
     assert.equal(rt.execute("create-note", { ...p, egressPermitted: true }, NOW).ok, false);
     assert.equal(rt.execute("create-note", { ...p, token: "x" }, NOW).ok, false);
     assert.equal(rt.execute("create-note", { ...p, body: ["ghp", "syntheticTest00000000000000000"].join("_") }, NOW).ok, false);
