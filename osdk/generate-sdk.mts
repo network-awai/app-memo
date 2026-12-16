@@ -1,5 +1,6 @@
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
+import { existsSync } from "node:fs";
 import { cp, mkdir, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -19,6 +20,26 @@ const osdkDir = import.meta.dirname;
 const writeMode = process.argv.includes("--write");
 const makerEntry = join(osdkDir, "node_modules", "@osdk", "maker", "bin", "maker.mjs");
 const nodeMajor = Number(process.versions.node.split(".")[0]);
+const hasRepoMeta = existsSync(join(osdkDir, "repo-meta", "ontology.mts"));
+
+function mergeImportedIntoOntologyIr(raw: { ontology: OntologyIr; importedOntology?: Partial<OntologyIr> }): OntologyIr {
+  const ont = structuredClone(raw.ontology);
+  const imp = raw.importedOntology;
+  if (!imp) return ont;
+  return {
+    ...ont,
+    objectTypes: { ...(imp.objectTypes ?? {}), ...(ont.objectTypes ?? {}) },
+    interfaceTypes: { ...(imp.interfaceTypes ?? {}), ...(ont.interfaceTypes ?? {}) },
+    sharedPropertyTypes: { ...(imp.sharedPropertyTypes ?? {}), ...(ont.sharedPropertyTypes ?? {}) },
+    linkTypes: { ...(imp.linkTypes ?? {}), ...(ont.linkTypes ?? {}) },
+    actionTypes: { ...(imp.actionTypes ?? {}), ...(ont.actionTypes ?? {}) },
+  };
+}
+
+function compileWithMaker(input: string, output: string, cwd: string) {
+  const nodeArgs = nodeMajor < 24 ? ["--experimental-strip-types", "--no-warnings", makerEntry] : [makerEntry];
+  execFileSync(process.execPath, [...nodeArgs, "-i", input, "-o", output], { cwd, stdio: "inherit" });
+}
 
 function canonicalize(value: unknown): unknown {
   if (Array.isArray(value)) return value.map((item) => canonicalize(item));
@@ -35,15 +56,18 @@ function canonicalize(value: unknown): unknown {
 
 async function generateInto(directory: string) {
   const ontologyPath = join(directory, "ontology.json");
-  const nodeArgs = nodeMajor < 24 ? ["--experimental-strip-types", "--no-warnings", makerEntry] : [makerEntry];
-  execFileSync(process.execPath, [...nodeArgs, "-i", join(osdkDir, "ontology.mts"), "-o", ontologyPath], {
-    cwd: directory,
-    stdio: "inherit",
-  });
+  compileWithMaker(join(osdkDir, "ontology.mts"), ontologyPath, directory);
+  // The repo-meta ontology (repository records) is optional and compiled on its own.
+  let rawRepoMetaJson: string | undefined;
+  if (hasRepoMeta) {
+    const repoMetaPath = join(directory, "repo-meta.ontology.json");
+    compileWithMaker(join(osdkDir, "repo-meta", "ontology.mts"), repoMetaPath, directory);
+    rawRepoMetaJson = await readFile(repoMetaPath, "utf8");
+  }
 
   const rawOntologyJson = await readFile(ontologyPath, "utf8");
-  const { ontology } = JSON.parse(rawOntologyJson) as { ontology: OntologyIr };
-  const metadata = OntologyIrToFullMetadataConverter.getFullMetadataFromIr(structuredClone(ontology));
+  const parsedRaw = JSON.parse(rawOntologyJson) as { ontology: OntologyIr; importedOntology?: Partial<OntologyIr> };
+  const metadata = OntologyIrToFullMetadataConverter.getFullMetadataFromIr(mergeImportedIntoOntologyIr(parsedRaw));
   metadata.ontology = {
     ...metadata.ontology,
     rid: ONTOLOGY_RID,
@@ -69,7 +93,7 @@ async function generateInto(directory: string) {
     "module",
   );
 
-  return { rawOntologyJson, metadataJson, sdkDir };
+  return { rawOntologyJson, rawRepoMetaJson, metadataJson, sdkDir };
 }
 
 async function listFiles(directory: string) {
@@ -107,6 +131,7 @@ try {
   const secondTreeSha = digestFiles(secondFiles);
   if (
     first.rawOntologyJson !== second.rawOntologyJson ||
+    first.rawRepoMetaJson !== second.rawRepoMetaJson ||
     first.metadataJson !== second.metadataJson ||
     firstTreeSha !== secondTreeSha
   ) {
@@ -133,21 +158,27 @@ try {
   )}\n`;
 
   const targetOnt = join(osdkDir, "ontology.json");
+  const targetRepoMeta = join(osdkDir, "repo-meta", "ontology.json");
   const targetMeta = join(osdkDir, "ontology-metadata.json");
   const targetManifest = join(osdkDir, "sdk-manifest.json");
   const targetSdk = join(osdkDir, "sdk");
 
   if (writeMode) {
     await writeFile(targetOnt, first.rawOntologyJson, "utf8");
+    if (first.rawRepoMetaJson !== undefined) await writeFile(targetRepoMeta, first.rawRepoMetaJson, "utf8");
     await writeFile(targetMeta, first.metadataJson, "utf8");
     await writeFile(targetManifest, sdkManifestJson, "utf8");
     await rm(targetSdk, { recursive: true, force: true });
     await cp(first.sdkDir, targetSdk, { recursive: true });
-    console.log(`Generated ${firstFiles.length} SDK files + ontology.json + ontology-metadata.json + sdk-manifest.json`);
+    console.log(`Generated ${firstFiles.length} SDK files + ontology.json${hasRepoMeta ? " + repo-meta/ontology.json" : ""} + ontology-metadata.json + sdk-manifest.json`);
   } else {
     const curOnt = await readFile(targetOnt, "utf8").catch(() => undefined);
     const curMeta = await readFile(targetMeta, "utf8").catch(() => undefined);
     const curManifest = await readFile(targetManifest, "utf8").catch(() => undefined);
+    const curRepoMeta = await readFile(targetRepoMeta, "utf8").catch(() => undefined);
+    if (hasRepoMeta && curRepoMeta !== first.rawRepoMetaJson) {
+      throw new Error("Checked-in osdk/repo-meta/ontology.json differs from Maker output");
+    }
     if (curOnt !== first.rawOntologyJson || curMeta !== first.metadataJson || curManifest !== sdkManifestJson) {
       throw new Error("Checked-in OSDK artifacts differ from Maker/Generator output");
     }

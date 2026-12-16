@@ -19,7 +19,8 @@
     ]
   },
   "include": [
-    "./*.mts"
+    "./*.mts",
+    "./repo-meta/*.mts"
   ],
   "exclude": [
     "node_modules",
