@@ -170,7 +170,7 @@ try {
     await writeFile(targetManifest, sdkManifestJson, "utf8");
     await rm(targetSdk, { recursive: true, force: true });
     await cp(first.sdkDir, targetSdk, { recursive: true });
-    console.log(`Generated ${firstFiles.length} SDK files + ontology.json + repo-meta/ontology.json + ontology-metadata.json + sdk-manifest.json`);
+    console.log(`Generated ${firstFiles.length} SDK files + ontology.json${hasRepoMeta ? " + repo-meta/ontology.json" : ""} + ontology-metadata.json + sdk-manifest.json`);
   } else {
     const curOnt = await readFile(targetOnt, "utf8").catch(() => undefined);
     const curMeta = await readFile(targetMeta, "utf8").catch(() => undefined);
