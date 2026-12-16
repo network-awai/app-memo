@@ -1,0 +1,19 @@
+/* Memo on the Awai UI tokens (vendor/awai-ui). Note colors tint the card; text stays on the
+   theme text color, so contrast does not depend on the chosen color. */
+.memo-color-default{--mc:var(--awai-surface)}.memo-color-red{--mc:#faafa8}.memo-color-orange{--mc:#f39f76}.memo-color-yellow{--mc:#fff8b8}
+.memo-color-green{--mc:#e2f6d3}.memo-color-teal{--mc:#b4ddd3}.memo-color-blue{--mc:#d4e4ed}.memo-color-purple{--mc:#d3bfdb}
+.memo-color-pink{--mc:#f6e2dd}.memo-color-brown{--mc:#e9e3d4}.memo-color-gray{--mc:#efeff1}
+.memo-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.memo-card{display:flex;flex-direction:column;align-items:flex-start;gap:6px;inline-size:100%;min-block-size:96px;padding:12px;border:1px solid var(--awai-border);border-radius:12px;background:color-mix(in srgb,var(--mc) 70%,var(--awai-surface));color:var(--awai-text);font:inherit;text-align:start;cursor:pointer}
+.memo-card-title{font-size:1rem;overflow-wrap:anywhere}
+.memo-card-body{white-space:pre-line;overflow:hidden;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+.memo-card-items{list-style:none;margin:0;padding:0;font-size:.875rem}
+.memo-checked{text-decoration:line-through;color:var(--awai-muted)}
+.memo-indent{padding-inline-start:28px}
+.memo-fieldset{border:1px solid var(--awai-border);border-radius:12px;padding:12px}
+.memo-fieldset legend{padding-inline:4px;font-weight:500;font-size:.875rem}
+.memo-color-choice{inline-size:40px;block-size:40px;border-radius:50%;border:1px solid var(--awai-border);background:var(--mc);cursor:pointer}
+.memo-color-choice[aria-checked=true]{outline:3px solid var(--awai-text);outline-offset:2px}
+.memo-fabs{position:fixed;inset-inline-end:16px;inset-block-end:calc(88px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;z-index:3}
+.memo-search input{inline-size:min(40vw,240px)}
+@media (prefers-color-scheme:dark){.memo-card{background:color-mix(in srgb,var(--mc) 22%,var(--awai-surface))}}
