@@ -1,13 +1,11 @@
 // React glue between the generated OSDK client and the on-device engine (codex:awai-apps-ui-osdk).
 //
-// Screens use the public @osdk/react hooks directly (useOsdkObjects, useOsdkObject, useOsdkAction,
-// useOsdkFunction). The only adapter here is `functionDef`: the generated SDKs of these apps declare
-// their Functions in osdk/functions.mts rather than in the SDK's queries.ts, so this builds the same
-// QueryDefinition shape the generator would emit, and the engine serves the query metadata and
-// execution for it. Nothing here is a second data model.
+// Screens use the public @osdk/react hooks directly (useOsdkObjects, useOsdkObject, useOsdkAction).
+// The only adapter here is the on-device provider context and the app's notice line. Nothing here
+// is a second data model.
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { Client } from "@osdk/client";
-import { OsdkProvider, useOsdkAction, useOsdkFunction } from "@osdk/react";
+import { OsdkProvider, useOsdkAction } from "@osdk/react";
 import type { AwaiHost, ObjectRef, OpenRequest } from "./host.js";
 import { openFailureText } from "./host.js";
 import type { LocalOntologyEngine } from "./engine.js";
@@ -48,19 +46,6 @@ export function AwaiProvider(props: { client: Client; engine: LocalOntologyEngin
   );
 }
 
-/** QueryDefinition for one of this app's Functions (osdk/functions.mts), as the generator emits it. */
-export function functionDef(apiName: string) {
-  return { type: "query", apiName, version: "1.0.0", isFixedVersion: false } as unknown as Parameters<typeof useOsdkFunction>[0];
-}
-
-/** useOsdkFunction with every object type as a dependency, so results follow every action. */
-export function useFunction<T = unknown>(apiName: string, params: Record<string, unknown> | undefined, enabled = true) {
-  const { objectTypes } = useAwai();
-  const def = useMemo(() => functionDef(apiName), [apiName]);
-  const r = useOsdkFunction(def, { params: params as never, dependsOn: objectTypes as never, enabled, dedupeIntervalMs: 0 });
-  return { data: r.data as T | undefined, isLoading: r.isLoading, error: r.error, refetch: r.refetch };
-}
-
 /** Text of an action failure: the Japanese message the engine put in the validation result. */
 export function actionErrorText(err: unknown): string {
   const v = (err as { validation?: { submissionCriteria?: Array<{ configuredFailureMessage?: string }> } })?.validation;
@@ -75,6 +60,10 @@ export function useAction(def: Parameters<typeof useOsdkAction>[0]) {
   const run = useCallback(
     async (params: Record<string, unknown>, done?: string): Promise<boolean> => {
       try {
+        const validation = await action.validateAction(params as never);
+        if (!validation || (validation as { result?: string }).result !== "VALID") {
+          throw new Error("VALIDATE_ONLY did not return a VALID receipt");
+        }
         await action.applyAction(params as never);
         if (done) notify(done);
         return true;

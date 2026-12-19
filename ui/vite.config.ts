@@ -8,9 +8,10 @@ export default defineConfig({
   plugins: [react()],
   resolve: {
     // One copy of the OSDK client for the app and the generated SDK in ../osdk/sdk.
-    dedupe: ["@osdk/client", "@osdk/api"],
+    dedupe: ["react", "react-dom", "@osdk/client", "@osdk/api", "@osdk/react", "@osdk/react-components"],
     alias: {
       "@memo/osdk": resolve(import.meta.dirname, "../osdk/sdk/index.ts"),
+      "@awai/ui/react": resolve(import.meta.dirname, "./vendor/awai-ui/react/index.js"),
     },
   },
   build: {

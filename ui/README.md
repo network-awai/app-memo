@@ -1,29 +1,31 @@
-# メモ (app-memo) — screens
+# メモ (app-memo) — React screens
 
-The screens of the main flows, on the app's own Ontology SDK (codex:awai-apps-ui-osdk). Every Action and Function of `../osdk` is reachable from a screen (`test/unit/reachability.test.ts`).
+The memo list, detail, and edit flow is a React screen on the app's generated OSDK client. The app uses the Phase 0 template shape: one Vite entry point, `OsdkProvider`, `OsdkThemeProvider`, `@osdk/react` hooks, `@osdk/react-components` primitives, and the `@awai/ui/react` adapter.
 
-- **メモ**: pinned notes, then the rest (`pinnedNotes`, `notesInPlace`); search (`searchNotes`); filter by label (`notesByLabel`); new note or new list.
-- **メモの編集**: text or checklist (`checklistProgress`: add, indent, check, reorder, hide checked); colour; labels; pin; archive; trash and restore; delete forever.
-- **リマインダー** (`remindersDue`): set, change, done, delete. Setting one also opens 予定 with an event draft.
-- **ラベル**, **アーカイブ**, **ゴミ箱**.
-- Sharing a note with a person picked in 連絡先 goes through the consent step.
+## Screens and states
 
-## How it is built
+- The memo workspace reads `Note` objects with `useOsdkObjects`; it never constructs a second client inside a component and never hand-writes `fetch`.
+- The detail/edit surface uses `@osdk/react-components` `Dialog`/`ActionButton` and `@awai/ui/react` `Field`/`Button`/`Card`/`Navigation`.
+- Loading, empty, denied, error, stale, and unknown are distinct states. Unconfirmed states do not render zero as a substitute for a value.
+- Stories live beside the components in `src/*.stories.tsx` for the single awai-os Storybook glob. Every story covers Light and Dark across the six states.
+- Actions go through `useAction`, which runs `VALIDATE_ONLY` first and only applies the same parameters after a `VALID` receipt. The share action runs only inside a browser-action handler admitted by the canonical `kotoba-client-runtime` broker.
+- The Android host compiles `packages/awai-system-bars/android` and calls `SystemBars.applyForUiMode` on creation and configuration changes. `App.tsx` applies `bind_native` once at the application root.
 
-- The screens read and write only through the generated OSDK client in `../osdk/sdk` (alias `@memo/osdk`), with the `@osdk/react` hooks (`useOsdkObjects`, `useOsdkAction`, `useOsdkFunction`). There is no hand-written fetch and no second data model.
-- The data lives in an on-device ontology runtime (`src/runtime.ts` → `src/awai-osdk/engine.ts`): the app's own `ontology.json`, domain rules and Functions behind a Foundry v2 REST shim at a fixed `*.invalid` origin, with the action journal kept in local storage. Any other origin is refused, and the Android app has no INTERNET permission.
-- Sharing or sending goes through the app's KOTOBA-164 consent rule (`../osdk/consent.mts`): the screen shows the consent step, and only the consent digest and expiry are stored. The app itself sends nothing.
-- Another Awai app is opened with an explicit intent (`network.awai.intent.action.OPEN_OBJECT`, object type and opaque key, optional flat draft ≤ 4 KiB). Screens of other apps are never embedded. A person is picked through `PICK_PERSON` in 連絡先; when it is not installed, the screen says so.
-- Awai UI tokens (`vendor/awai-ui`), everyday Japanese, labelled controls and a live status line.
+## Legacy CLJK contract
+
+`src/app_memo/page.cljk`, `model.cljk`, and `source.cljk` remain in the repository as the data-contract reference. They are intentionally not deleted in this migration PR. Removing or replacing those CLJK files is a separate follow-up after the React screen and generated OSDK contract are aligned.
 
 ## Develop and test
 
-```sh
+```console
 pnpm install
-pnpm test                 # component tests on the runtime, reachability of every Action/Function, negative controls
+pnpm test
 pnpm run typecheck
-pnpm run test:osdk        # the repository's OSDK check (../osdk)
-pnpm run build:android:vm # Tauri v3 debug APK network.awai.memo (x86_64, debug signer) for the Awai OS VM
+pnpm run build
 ```
 
-`test/vm/walkthrough.mts <apk> <outDir> [other APKs]` walks the main flows on the Awai OS Android 17 Cuttlefish VM on gad. It uses a throwaway user with synthetic data, takes screenshots, then switches back and removes that user. It waits while another worker's user is in front.
+The Android build uses the existing Tauri v3 host:
+
+```console
+pnpm run build:android:vm
+```

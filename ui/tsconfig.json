@@ -20,6 +20,9 @@
       "@memo/osdk": [
         "../osdk/sdk/index.ts"
       ],
+      "@awai/ui/react": [
+        "./vendor/awai-ui/react/index.d.ts"
+      ],
       "@osdk/client": [
         "./node_modules/@osdk/client"
       ],
