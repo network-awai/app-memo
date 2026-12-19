@@ -11,10 +11,6 @@ The memo list, detail, and edit flow is a React screen on the app's generated OS
 - Actions go through `useAction`, which runs `VALIDATE_ONLY` first and only applies the same parameters after a `VALID` receipt. The share action runs only inside a browser-action handler admitted by the canonical `kotoba-client-runtime` broker.
 - The Android host compiles `packages/awai-system-bars/android` and calls `SystemBars.applyForUiMode` on creation and configuration changes. `App.tsx` applies `bind_native` once at the application root.
 
-## Legacy CLJK contract
-
-`src/app_memo/page.cljk`, `model.cljk`, and `source.cljk` remain in the repository as the data-contract reference. They are intentionally not deleted in this migration PR. Removing or replacing those CLJK files is a separate follow-up after the React screen and generated OSDK contract are aligned.
-
 ## Develop and test
 
 ```console

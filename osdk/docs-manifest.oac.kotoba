@@ -6,25 +6,19 @@
   (:schema-version "kotoba/oac/v1")
   (:authority "network-awai/app-memo")
   (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
-  (:md-count 3)
+  (:md-count 2)
   (:full-text-held false)
 
   (instance :gov/DocumentationArtifact :md/doc-1
     (:md/path "README.md")
     (:md/role :readme)
-    (:md/bytes 2861)
-    (:md/sha256 "2497a15f18775c14ff579cabcb7a29ded584f580d72a4dc1353920a06e0c6780"))
+    (:md/bytes 2552)
+    (:md/sha256 "9624ce81f6be131107b71feb0d2450c9467395fd85eb904b04e15c79030ea8e9"))
 
   (instance :gov/DocumentationArtifact :md/doc-2
-    (:md/path "docs/notes-aiueos-dapp.md")
-    (:md/role :doc)
-    (:md/bytes 2452)
-    (:md/sha256 "a60a96d3cc6f29e6f2d33625b7c55f7200405cd4881e0254e66573375b7a1036"))
-
-  (instance :gov/DocumentationArtifact :md/doc-3
     (:md/path "ui/README.md")
     (:md/role :readme)
-    (:md/bytes 2661)
-    (:md/sha256 "13ecb95d1317e81814ff1a4f85c614ba5def9dc012425040c506cf5cdf294d4c"))
+    (:md/bytes 1569)
+    (:md/sha256 "472113c01822ddb6f0463471cf76e2aa1779b0c7c97be0a5d2bc03b358682ef7"))
 
 )

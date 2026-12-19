@@ -1,6 +1,5 @@
 // Domain rules for the six action contracts present in the current generated SDK.
-// The legacy CLJK model/source remain the data-contract reference; these rules enforce
-// the current governance-shaped Note/Reminder/NoteShare records.
+// These rules enforce the current governance-shaped Note/Reminder/NoteShare records.
 import { fail, ms, type DomainRule, type Row, type StoreView } from "./ontology-runtime.mts";
 
 const noteOf = (v: StoreView, id: unknown): Row => v.get("Note", String(id)) ?? fail("NOTE_NOT_FOUND");

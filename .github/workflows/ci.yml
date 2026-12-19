@@ -1,16 +1,17 @@
 name: ci
 on: [push, pull_request]
 jobs:
-  test:
+  react-osdk:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-node@v4
         with:
-          distribution: temurin
-          java-version: '21'
-      - uses: DeLaGuardo/setup-clojure@13.4
-        with:
-          cli: latest
-      - run: clojure -M:test
-      - run: clojure -M:lint
+          node-version: '24'
+      - run: corepack enable
+      - run: pnpm --dir ui install --frozen-lockfile
+      - run: pnpm --dir ui run typecheck
+      - run: pnpm --dir ui test
+      - run: pnpm --dir ui run build
+      - run: pnpm --dir osdk install --frozen-lockfile
+      - run: pnpm --dir osdk run check
