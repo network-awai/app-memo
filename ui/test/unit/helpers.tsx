@@ -1,22 +1,18 @@
 import { render } from "@testing-library/react";
-import { AwaiProvider } from "../../src/awai-osdk/osdk.js";
-import { createTestHost } from "../../src/awai-osdk/host.js";
 import { App } from "../../src/App.js";
-import { createMemoEngine, ME } from "../../src/runtime.js";
+import { createTestHost } from "../../src/awai-osdk/host.js";
+import { createMemoEngine } from "../../src/runtime.js";
+import { ME } from "../../src/runtime.js";
 
 export function memoryStorage() {
-  const m = new Map<string, string>();
-  return { getItem: (k: string) => m.get(k) ?? null, setItem: (k: string, v: string) => void m.set(k, v), map: m };
+  const map = new Map<string, string>();
+  return { getItem: (key: string) => map.get(key) ?? null, setItem: (key: string, value: string) => void map.set(key, value), map };
 }
 
-export function renderMemo(opts: { storage?: ReturnType<typeof memoryStorage>; host?: ReturnType<typeof createTestHost> } = {}) {
-  const storage = opts.storage ?? memoryStorage();
+export function renderMemo() {
+  const storage = memoryStorage();
   const engine = createMemoEngine({ storage });
-  const host = opts.host ?? createTestHost({ person: { personId: "person-test-hinata", label: "日向さん" } });
-  const utils = render(
-    <AwaiProvider client={engine.createClient()} engine={engine} host={host} me={ME}>
-      <App />
-    </AwaiProvider>,
-  );
+  const host = createTestHost();
+  const utils = render(<App client={engine.createClient()} engine={engine} host={host} me={ME} />);
   return { ...utils, engine, host, storage };
 }
