@@ -1,11 +1,12 @@
 # app-memo
 
-**Notes, on [`mokuroku`](https://github.com/kotoba-lang/mokuroku).**
+**Notes, on the app's own React/OSDK stack.**
 
 Design: [ADR-2608035000](https://github.com/com-junkawasaki/root/blob/main/90-docs/adr/2608035000-app-standard-application-suite-on-a-shared-catalog-kernel.edn).
 
-Capability: `fs/app-data`. Nothing in this repo performs the effect — the host
-supplies the provider function, and that is where the grant is spent.
+Storage is the app's private on-device ontology runtime. The React screen talks
+only to the generated OSDK client, and the Android host keeps the data in
+app-private storage.
 
 ## Three decisions
 
@@ -20,10 +21,6 @@ which is not what they asked for.
 **A first run is not a failure.** Unlike a process table, an empty note store
 is normal — it is what a new install looks like. Saying "nothing matches" to
 someone who has never written a note describes a filter they never set.
-
-`fs/app-data` is the app's private store, not the user's filesystem. A notes
-app has no business reading Documents; it reads the notes it created. Same
-capability aiueos's `examples/apps/notes.edn` requests, for the same reason.
 
 ## Ontology (OSDK)
 
@@ -55,9 +52,8 @@ pnpm --dir osdk run check          # drift checks, typecheck, action and Functio
 ## Test
 
 ```sh
-kbb -M:local:test    # sibling checkouts
-kbb -M:test          # pinned git deps
-kbb -M:lint
+pnpm --dir ui test
+pnpm --dir ui run typecheck
+pnpm --dir ui run build
+pnpm --dir osdk run check
 ```
-
-design-quality: 100.00 on every window state including awaiting-grant (2026-08-03).
