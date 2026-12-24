@@ -1,7 +1,7 @@
 {
   "source": "https://github.com/network-awai/awai-fs",
   "path": "rust",
-  "revision": "5d1918caf8e950ad2261f116b7b379838f77a83f",
+  "revision": "2053d21cd90b4a5658a753ed212e05c3ebb14ca6",
   "files": {
     "app-store/Cargo.toml": "e16bae8cb23b13086755ce84f3ebc6222ca421ba97c41d6f4b2d2488e34351b9",
     "app-store/src/backup.rs": "b150058d30e6e9dc7dfe7684bb255c9e30baa7f08d7092bff5706c0f10091e43",
@@ -17,7 +17,7 @@
     "disk-host/src/durable.rs": "d582ebbb1db32ecc6410a5728e24007fa2f44bc09ce9fb835c57be60d91db329",
     "disk-host/src/ipc.rs": "791296b7548f48e8461974bf4a549d2a8b0e5bbb323233b515f41e3061180742",
     "disk-host/src/lib.rs": "20f4b5ed5012fbe75df4a4bdf21d0ffc1c297ce5ec1801c27ef3fa8197252c60",
-    "disk-host/src/service.rs": "aa0c74262401069952b3b28bc665a414e2d436c763b0ba66f471c7e3bfad95ea",
+    "disk-host/src/service.rs": "d4d82a9268f86fb84354488d75264c74e6fcfe1839c98228d047496cc24764bc",
     "disk-host/src/volume.rs": "46091d26caa4c2a8358e55098fdee557e3705dadd5cd2952740ea17cd40f3529"
   }
 }

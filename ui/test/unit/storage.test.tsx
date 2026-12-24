@@ -86,7 +86,8 @@ describe("notes in Awai Drive (AWAI-4117)", () => {
     expect(screen.queryByText(KEY)).toBeNull();
     expect(app.called("memo_recovery_key")).toHaveLength(0);
     await userEvent.click(await button("復旧キーを表示する"));
-    expect(await screen.findByText(KEY)).toBeInTheDocument();
+    // A label here would replace the text: a screen reader would never say the key.
+    expect(await screen.findByText(KEY)).not.toHaveAttribute("aria-label");
     await userEvent.click(await button("復旧キーを隠す"));
     await waitFor(() => expect(screen.queryByText(KEY)).toBeNull());
     await userEvent.click(await button("バックアップを作る"));

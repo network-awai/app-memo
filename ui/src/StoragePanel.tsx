@@ -130,7 +130,7 @@ export function StoragePanel() {
             <Button variant="tonal" disabled={busy} onClick={() => void run(async () => setKey(key === null ? await storage.recoveryKey() : null))}>{key === null ? "復旧キーを表示する" : "復旧キーを隠す"}</Button>
             <Button variant="tonal" disabled={busy} onClick={() => void run(async () => { await storage.backup(); return "バックアップを保存しました。戻すときは復旧キーも必要です。"; })}>バックアップを作る</Button>
           </div>
-          {key !== null ? <p className="memo-key" aria-label="復旧キー">{key}</p> : null}
+          {key !== null ? <p className="memo-key">{key}</p> : null}
         </>
       ) : status.installed ? (
         <>
