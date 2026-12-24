@@ -90,7 +90,6 @@ function MemoStateView({ state }: { state: ScreenState }) {
     <Container className="memo-shell" data-state={state}>
       <Stack>
         <Heading level={1}>メモ</Heading>
-        <Status>{state}</Status>
         <Card>
           <Heading level={2}>{copy.title}</Heading>
           <p>{copy.detail}</p>
@@ -187,7 +186,6 @@ function MemoWorkspace() {
       <Container className="memo-shell awai-native-host" data-state="empty">
         <Stack>
           <Heading level={1}>メモ</Heading>
-          <Status>empty</Status>
           <Card>
             <Heading level={2}>メモはまだありません。</Heading>
             <p>最初のメモを書くと、ここに表示されます。</p>
@@ -210,7 +208,7 @@ function MemoWorkspace() {
     <Container className="memo-shell awai-native-host" data-state={state}>
       <Stack>
         <Heading level={1}>メモ</Heading>
-        <Status>{state}</Status>
+        {state === "loading" ? <Status>読み込んでいます。</Status> : null}
         {state === "unknown" || state === "stale" ? (
           <Card>
             <p>{state === "stale" ? "読み込み済みの内容は古い可能性があります。" : "値が未確認のため、件数や内容を表示しません。"}</p>
@@ -234,7 +232,7 @@ function MemoWorkspace() {
                 <li key={note.noteId}>
                   <button type="button" className="memo-note-row" aria-current={note.noteId === selected?.noteId ? "page" : undefined} onClick={() => setSelectedId(note.noteId)}>
                     <strong>{titleOf(note)}</strong>
-                    <span>{String(note.state ?? "active")}</span>
+                    {note.state === "archived" ? <span>アーカイブ済み</span> : null}
                   </button>
                 </li>
               ))}

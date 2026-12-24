@@ -19,7 +19,7 @@ export interface AppProps {
 }
 
 export function App({ client, engine, host, me, storage = null }: AppProps) {
-  useEffect(() => bind_native(document.documentElement, { tonal: ".awai-button--tonal", text: ".awai-button--text" }), []);
+  useEffect(() => bind_native(document.documentElement, { tonal: ".awai-button--tonal", text: ".awai-button--text", skip: ".kotoba-client-consent,.memo-note-row" }), []);
   return (
     <OsdkThemeProvider defaultTheme="system">
       <OsdkProvider client={client}>
