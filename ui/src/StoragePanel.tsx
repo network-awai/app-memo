@@ -79,6 +79,26 @@ function Unlock({ storage, canSkip }: { storage: MemoStorage; canSkip: boolean }
   );
 }
 
+/** Another device's version was loaded in Awai Drive, or the storage went back. Only a person can tell which. */
+function AcceptStored({ storage }: { storage: MemoStorage }) {
+  const { busy, message, run } = useSteps();
+  const [asked, setAsked] = useState(false);
+  return (
+    <>
+      <p>Awai Drive で別の端末の内容を取り込んだときは、保存先の内容で続けられます。取り込んだ覚えがないときは、続けずにバックアップから戻してください。</p>
+      {asked ? <p role="alert">この端末で前に見たメモのうち、保存先にないものは戻せなくなります。</p> : null}
+      <div className="memo-actions">
+        {asked ? (
+          <Button variant="primary" disabled={busy} onClick={() => void run(async () => { await storage.acceptStored(); reload(); })}>この内容で続ける</Button>
+        ) : (
+          <Button variant="tonal" onClick={() => setAsked(true)}>保存先の内容で開く</Button>
+        )}
+      </div>
+      <Message message={message} />
+    </>
+  );
+}
+
 /** Shown instead of the notes when they cannot be read. Nothing is overwritten in this state. */
 export function StorageProblemCard() {
   const storage = useContext(StorageContext);
@@ -93,6 +113,7 @@ export function StorageProblemCard() {
             <p>{problem?.text ?? "保存内容を読めません。元のデータは保持し、上書きを停止しました。"}</p>
           </div>
           {storage && (problem?.code === "needs-key" || problem?.code === "key-unreadable") ? <Unlock storage={storage} canSkip={problem.code === "needs-key"} /> : null}
+          {storage && (problem?.code === "rolled-back" || problem?.code === "history-split") ? <AcceptStored storage={storage} /> : null}
           {storage && problem?.code === "rolled-back" ? <Restore storage={storage} /> : null}
           <Button variant="text" onClick={reload}>再読み込みする</Button>
         </Card>

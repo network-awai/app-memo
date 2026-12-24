@@ -113,6 +113,10 @@ pub async fn memo_unlock(app: tauri::AppHandle, key: String) -> Result<(), Strin
     wait(app, move |s, app| s.with(app, |n| n.unlock(&key))).await
 }
 #[tauri::command]
+pub async fn memo_accept_stored(app: tauri::AppHandle) -> Result<(), String> {
+    wait(app, |s, app| s.with(app, |n| n.accept_stored())).await
+}
+#[tauri::command]
 pub async fn memo_start_without_key(app: tauri::AppHandle) -> Result<(), String> {
     wait(app, |s, app| s.with(app, |n| n.start_without_key())).await
 }

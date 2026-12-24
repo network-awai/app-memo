@@ -21,6 +21,8 @@ export interface MemoStorage {
   status(): Promise<StorageStatus>;
   recoveryKey(): Promise<string | null>;
   unlock(key: string): Promise<void>;
+  /** Goes on with what the storage holds, although this device has seen something else. */
+  acceptStored(): Promise<void>;
   startWithoutKey(): Promise<void>;
   backup(): Promise<void>;
   chooseBackup(): Promise<void>;
@@ -68,6 +70,7 @@ export function createStorage(invoke: Invoke | undefined = nativeInvoke()): Memo
     status: () => run("memo_storage_status"),
     recoveryKey: () => run("memo_recovery_key"),
     unlock: (key) => run("memo_unlock", { key }),
+    acceptStored: () => run("memo_accept_stored"),
     startWithoutKey: () => run("memo_start_without_key"),
     backup: () => run("memo_backup"),
     chooseBackup: () => run("memo_choose_backup"),
