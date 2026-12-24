@@ -4,6 +4,6 @@ fn main() {
         println!("cargo:rustc-link-arg=-Wl,-z,max-page-size=16384");
     }
     tauri_build::try_build(tauri_build::Attributes::new().app_manifest(
-        tauri_build::AppManifest::new().commands(&["awai_open_object", "awai_pick_person", "awai_incoming_object", "awai_journal_read", "awai_journal_write"]),
+        tauri_build::AppManifest::new().commands(&["awai_open_object", "awai_pick_person", "awai_incoming_object", "awai_journal_read", "awai_journal_write", "memo_storage_status", "memo_recovery_key", "memo_unlock", "memo_start_without_key", "memo_backup", "memo_choose_backup", "memo_restore"]),
     )).expect("Memo build");
 }

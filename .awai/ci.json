@@ -47,6 +47,24 @@
       ]
     },
     {
+      "id": "storage",
+      "workdir": "ui/src-tauri/memo-storage",
+      "install": [
+        "cargo fetch --locked"
+      ],
+      "steps": [
+        {
+          "id": "cargo-test",
+          "run": "cargo test --locked --offline",
+          "timeoutSec": 600
+        },
+        {
+          "id": "vendored-files",
+          "run": "node --test ../../test/vendored-crates.test.mts"
+        }
+      ]
+    },
+    {
       "id": "apk",
       "tier": "main",
       "install": [

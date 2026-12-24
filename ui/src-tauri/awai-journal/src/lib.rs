@@ -33,7 +33,8 @@ struct Entry<'a> {
     t: String,
 }
 
-fn entries(text: &str) -> Option<Vec<&RawValue>> {
+/// The entries of a journal, or None when the text is not one.
+pub fn entries(text: &str) -> Option<Vec<&RawValue>> {
     let journal: Journal = serde_json::from_str(text).ok()?;
     let valid = journal.schema == SCHEMA
         && journal.entries.iter().all(|raw| {

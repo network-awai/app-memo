@@ -7,3 +7,5 @@ html, body { margin: 0; background: var(--awai-background); color: var(--awai-te
 .memo-note-row { width: 100%; display: flex; justify-content: space-between; gap: 12px; min-block-size: 52px; padding: 12px 16px; border: 1px solid var(--awai-border); border-radius: 12px; background: var(--awai-background); color: inherit; text-align: start; }
 .memo-note-row[aria-current="page"] { border-color: var(--awai-primary); background: var(--awai-container); }
 @media (min-width: 60rem) { .memo-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); } }
+.memo-storage { display: grid; gap: 12px; }
+.memo-key { font-family: ui-monospace, monospace; font-size: 1.125rem; line-height: 1.8; overflow-wrap: anywhere; user-select: text; margin: 0; }
