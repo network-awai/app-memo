@@ -1,7 +1,7 @@
 {
   "source": "https://github.com/network-awai/awai-fs",
   "path": "rust",
-  "revision": "a49e7949ce1f10582ccfd53b40d89c46582857da",
+  "revision": "5d1918caf8e950ad2261f116b7b379838f77a83f",
   "files": {
     "app-store/Cargo.toml": "e16bae8cb23b13086755ce84f3ebc6222ca421ba97c41d6f4b2d2488e34351b9",
     "app-store/src/backup.rs": "b150058d30e6e9dc7dfe7684bb255c9e30baa7f08d7092bff5706c0f10091e43",
