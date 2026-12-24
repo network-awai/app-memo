@@ -159,3 +159,20 @@ fn a_journal_that_drops_an_entry_is_refused() {
     assert_eq!(code(d.memo().write("[]")), "journal-invalid");
     assert_eq!(d.memo().read(), Ok(Some(journal(&["a", "b"]))));
 }
+
+#[test]
+fn another_devices_notes_open_only_after_a_person_goes_on_with_them() {
+    let (a, b) = (Device::with_drive(), Device::with_drive());
+    a.memo().write(&journal(&["both", "only a"])).unwrap();
+    b.0.borrow_mut().key = a.0.borrow().key;
+    b.memo().write(&journal(&["both", "only b"])).unwrap();
+    // Awai Drive has loaded the version of the other device.
+    a.0.borrow_mut().host = b.0.borrow_mut().host.take();
+    let mut memo = a.memo();
+    assert_eq!(code(memo.read()), "history-split");
+    assert_eq!(code(memo.write(&journal(&["both", "only a", "new"]))), "history-split");
+    memo.accept_stored().unwrap();
+    assert_eq!(memo.read(), Ok(Some(journal(&["both", "only b"]))));
+    memo.write(&journal(&["both", "only b", "new"])).unwrap();
+    assert_eq!(a.memo().read(), Ok(Some(journal(&["both", "only b", "new"]))));
+}

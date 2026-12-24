@@ -21,7 +21,7 @@ pub fn run() {
             }));
             Ok(())
         }).build())
-        .invoke_handler(tauri::generate_handler![awai_apps::awai_open_object, awai_apps::awai_pick_person, awai_apps::awai_incoming_object, storage::awai_journal_read, storage::awai_journal_write, storage::memo_storage_status, storage::memo_recovery_key, storage::memo_unlock, storage::memo_start_without_key, storage::memo_backup, storage::memo_choose_backup, storage::memo_restore])
+        .invoke_handler(tauri::generate_handler![awai_apps::awai_open_object, awai_apps::awai_pick_person, awai_apps::awai_incoming_object, storage::awai_journal_read, storage::awai_journal_write, storage::memo_storage_status, storage::memo_recovery_key, storage::memo_unlock, storage::memo_accept_stored, storage::memo_start_without_key, storage::memo_backup, storage::memo_choose_backup, storage::memo_restore])
         .run(tauri::generate_context!())
         .expect("Memo initialization failed");
 }

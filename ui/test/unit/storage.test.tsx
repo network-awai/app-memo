@@ -61,6 +61,16 @@ describe("notes in Awai Drive (AWAI-4117)", () => {
     await waitFor(() => expect(app.reload).toHaveBeenCalledOnce());
   });
 
+  it("goes on with another device's version only after a warning and a second answer", async () => {
+    const app = await start({ awai_journal_read: refuse("history-split", "保存先の内容が、この端末で見た内容とつながりません。"), memo_accept_stored: () => null });
+    await userEvent.click(await button("保存先の内容で開く"));
+    expect(screen.getByText(/保存先にないものは戻せなくなります/)).toBeInTheDocument();
+    expect(app.called("memo_accept_stored")).toHaveLength(0);
+    await userEvent.click(await button("この内容で続ける"));
+    await waitFor(() => expect(app.reload).toHaveBeenCalledOnce());
+    expect(app.called("memo_accept_stored")).toHaveLength(1);
+  });
+
   it("restores an older backup only after a second answer", async () => {
     const app = await start({
       awai_journal_read: refuse("rolled-back", "古くなっています。"),

@@ -104,6 +104,13 @@ impl<L: Link, K: KeyBox> Notes<L, K> {
         let data = self.session.unlock(RecoveryKey::parse(key).map_err(person)?).map_err(person)?;
         self.take_over(text(data)?, own).map(drop)
     }
+    /// The storage holds another history than the one this device has seen, for instance another device's
+    /// version that was loaded in Awai Drive. The person goes on with what is there.
+    pub fn accept_stored(&mut self) -> Result<(), String> {
+        let own = self.own()?;
+        let data = self.session.accept_stored().map_err(person)?;
+        self.take_over(text(data)?, own).map(drop)
+    }
     /// The person has no recovery key: the notes start again in the app's own file.
     pub fn start_without_key(&mut self) -> Result<(), String> {
         if self.own()?.is_none() { awai_journal::write(&self.own, EMPTY) } else { Ok(()) }
