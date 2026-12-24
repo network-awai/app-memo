@@ -23,6 +23,7 @@ import {
   Note,
 } from "@memo/osdk";
 import { newId, nowIso, useAction, useAwai } from "./awai-osdk/osdk.js";
+import { StoragePanel } from "./StoragePanel.js";
 import { shareThroughCanonicalConsent } from "./consent.js";
 
 export type ScreenState = "loading" | "empty" | "denied" | "error" | "stale" | "unknown";
@@ -194,6 +195,7 @@ function MemoWorkspace() {
               新しいメモ
             </ActionButton>
           </Card>
+          <StoragePanel key="storage" />
         </Stack>
       </Container>
     );
@@ -257,6 +259,7 @@ function MemoWorkspace() {
             )}
           </Card>
         </div>
+        <StoragePanel key="storage" />
       </Stack>
       <Dialog isOpen={editing && selected !== undefined} onOpenChange={setEditing} title={selected ? titleOf(selected) : "メモ"} footer={<Button onClick={() => setEditing(false)}>閉じる</Button>}>
         {selected ? <EditMemo note={selected} onSave={(body) => void saveMemo(selected, body)} /> : null}

@@ -1,17 +1,5 @@
 mod awai_apps;
-fn journal_dir(app: &tauri::AppHandle) -> Result<std::path::PathBuf, String> {
-    use tauri::Manager;
-    Ok(app.path().app_data_dir().map_err(|_| "journal-io-failed")?.join("journal"))
-}
-#[tauri::command]
-async fn awai_journal_read(app: tauri::AppHandle) -> Result<Option<String>, String> {
-    awai_journal::read(&journal_dir(&app)?)
-}
-/// Returns only after the journal is on disk (AWAI-4391).
-#[tauri::command]
-async fn awai_journal_write(app: tauri::AppHandle, journal: String) -> Result<(), String> {
-    awai_journal::write(&journal_dir(&app)?, &journal)
-}
+mod storage;
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
@@ -25,7 +13,15 @@ pub fn run() {
             }
             Ok(())
         }).build())
-        .invoke_handler(tauri::generate_handler![awai_apps::awai_open_object, awai_apps::awai_pick_person, awai_apps::awai_incoming_object, awai_journal_read, awai_journal_write])
+        .plugin(tauri::plugin::Builder::<tauri::DynRuntime, ()>::new("memo-storage").setup(|_app, _api| {
+            use tauri::Manager;
+            _app.manage(storage::Storage::new(storage::Android {
+                #[cfg(target_os = "android")]
+                plugin: std::sync::Arc::new(_api.register_android_plugin("network.awai.memo", "MemoStoragePlugin")?),
+            }));
+            Ok(())
+        }).build())
+        .invoke_handler(tauri::generate_handler![awai_apps::awai_open_object, awai_apps::awai_pick_person, awai_apps::awai_incoming_object, storage::awai_journal_read, storage::awai_journal_write, storage::memo_storage_status, storage::memo_recovery_key, storage::memo_unlock, storage::memo_start_without_key, storage::memo_backup, storage::memo_choose_backup, storage::memo_restore])
         .run(tauri::generate_context!())
         .expect("Memo initialization failed");
 }

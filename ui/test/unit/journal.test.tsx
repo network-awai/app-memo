@@ -93,9 +93,12 @@ describe("journal storage (AWAI-4391)", () => {
     const r = renderMemo({ journal: await open(d) });
     expect(await screen.findByText("保存内容を読めません。元のデータは保持し、上書きを停止しました。")).toBeInTheDocument();
     expect(r.engine.journalUnreadable).toEqual({ code: "ONTOLOGY_JOURNAL_UNREADABLE" });
-    await ready();
-    await tap();
-    await waitFor(() => expect(document.querySelector(".kit-toast")?.textContent).not.toBe(""));
+    // No list and no button that could suggest that there are no notes.
+    expect(screen.queryByText("メモはまだありません。")).toBeNull();
+    expect(screen.queryByRole("button", { name: "新しいメモ" })).toBeNull();
+    const at = "2026-12-25T00:00:00.000Z";
+    const refused = await r.engine.commit("create-note", { noteId: "note-a", body: "a", color: "default", kind: "text", createdAt: at, ownerActorId: "watashi" });
+    expect(refused).toMatchObject({ ok: false, code: "ONTOLOGY_JOURNAL_UNREADABLE" });
     expect(saved(r.engine)).toEqual([]);
     expect(d.native).toBe("{\"schema\":");
   });

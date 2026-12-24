@@ -1,0 +1,11 @@
+[package]
+name = "memo-storage"
+version = "0.1.0"
+edition = "2021"
+publish = false
+[dependencies]
+awai-app-store = { path = "../awai-fs/app-store" }
+awai-journal = { path = "../awai-journal" }
+[dev-dependencies]
+awai-disk-host = { path = "../awai-fs/disk-host" }
+serde_json = "1"

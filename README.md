@@ -5,8 +5,14 @@
 Design: [ADR-2608035000](https://github.com/com-junkawasaki/root/blob/main/90-docs/adr/2608035000-app-standard-application-suite-on-a-shared-catalog-kernel.edn).
 
 Storage is the app's private on-device ontology runtime. The React screen talks
-only to the generated OSDK client, and the Android host keeps the data in
-app-private storage.
+only to the generated OSDK client, and the Android host keeps the data.
+
+With Awai Drive (Hozon) installed, the notes are encrypted in this app and kept in
+Drive's storage host (AWAI-4117): `ui/src-tauri/memo-storage`, on the pinned crates
+in `ui/src-tauri/awai-fs`. Each device creates a recovery key; the key and a backup
+file bring the notes to another device. An older, changed or foreign copy is refused
+with a sentence that says why. Without Drive the notes stay in this app's own file.
+How the copies are chosen, and the limits, are in awai-fs `docs/android-app-storage.md`.
 
 ## Three decisions
 

@@ -8,12 +8,13 @@ import { QUERY_TYPES } from "../../osdk/functions.mts";
 import { ONTOLOGY_API_NAME, ONTOLOGY_RID } from "../../osdk/constants.mts";
 import { LocalOntologyEngine, type EngineConfig } from "./awai-osdk/engine.ts";
 import { describeError } from "./errors.ts";
+import type { MemoStorage } from "./storage.ts";
 
 export const STORAGE_KEY = "network.awai.memo:ontology-journal";
 /** The person using Memo on this device (an opaque handle). */
 export const ME = "watashi";
 
-export function createMemoEngine(opts: { storage?: EngineConfig["storage"]; saveDurably?: EngineConfig["saveDurably"]; now?: () => Date } = {}) {
+export function createMemoEngine(opts: { storage?: EngineConfig["storage"]; saveDurably?: EngineConfig["saveDurably"]; now?: () => Date } = {}, native: MemoStorage | null = null) {
   return new LocalOntologyEngine({
     ontologyRid: ONTOLOGY_RID,
     ontologyApiName: ONTOLOGY_API_NAME,
@@ -27,6 +28,7 @@ export function createMemoEngine(opts: { storage?: EngineConfig["storage"]; save
     storage: opts.storage,
     saveDurably: opts.saveDurably,
     now: opts.now,
-    describeError,
+    // A refused save says why, in the sentence that came with the refusal.
+    describeError: (code) => (code === "JOURNAL_NOT_SAVED" ? native?.problem()?.text : undefined) ?? describeError(code),
   });
 }

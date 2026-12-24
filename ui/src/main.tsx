@@ -8,6 +8,7 @@ import { createRoot } from "react-dom/client";
 import { App } from "./App.js";
 import { createHost } from "./awai-osdk/host.js";
 import { openJournal } from "./awai-osdk/journal.js";
+import { createStorage } from "./storage.js";
 import { createMemoEngine, ME, STORAGE_KEY } from "./runtime.js";
 
 const rootEl = document.getElementById("root");
@@ -18,7 +19,8 @@ const mcpStorage = mcp ? {
   getItem: () => JSON.stringify({ schema: "awai.ontology-journal.v1", entries: [] }),
   setItem: () => {},
 } : globalThis.localStorage;
-const engine = createMemoEngine(mcp ? { storage: mcpStorage } : await openJournal(STORAGE_KEY, mcpStorage));
+const storage = mcp ? null : createStorage();
+const engine = createMemoEngine(mcp ? { storage: mcpStorage } : await openJournal(STORAGE_KEY, mcpStorage, storage?.invoke), storage);
 if (mcp) {
   const pending = new Map<string, (message: { jsonrpc?: string; id?: string; method?: string; result?: unknown; error?: { message?: string } }) => void>();
   let nextId = 1;
@@ -83,6 +85,6 @@ if (mcp) {
 }
 createRoot(rootEl).render(
   <StrictMode>
-    <App client={engine.createClient()} engine={engine} host={createHost()} me={ME} />
+    <App client={engine.createClient()} engine={engine} host={createHost()} me={ME} storage={storage} />
   </StrictMode>,
 );

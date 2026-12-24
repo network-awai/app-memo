@@ -5,6 +5,8 @@ import { bind_native } from "@awai/ui/react";
 import { useEffect } from "react";
 import { MemoScreen } from "./MemoScreen.js";
 import type { AwaiHost } from "./awai-osdk/host.js";
+import { StorageProblemCard, StorageProvider } from "./StoragePanel.js";
+import type { MemoStorage } from "./storage.js";
 import { AwaiProvider } from "./awai-osdk/osdk.js";
 import type { LocalOntologyEngine } from "./awai-osdk/engine.js";
 
@@ -13,23 +15,18 @@ export interface AppProps {
   engine: LocalOntologyEngine;
   host: AwaiHost;
   me: string;
+  storage?: MemoStorage | null;
 }
 
-export function App({ client, engine, host, me }: AppProps) {
-  useEffect(() => bind_native(document.documentElement), []);
+export function App({ client, engine, host, me, storage = null }: AppProps) {
+  useEffect(() => bind_native(document.documentElement, { tonal: ".awai-button--tonal", text: ".awai-button--text" }), []);
   return (
     <OsdkThemeProvider defaultTheme="system">
       <OsdkProvider client={client}>
         <AwaiProvider client={client} engine={engine} host={host} me={me}>
-          {engine.journalUnreadable ? (
-            <div className="awai-status" role="alert">
-              <span>保存内容を読めません。元のデータは保持し、上書きを停止しました。</span>
-              <button type="button" className="awai-button awai-button--text" onClick={() => window.location.reload()}>
-                再読み込みする
-              </button>
-            </div>
-          ) : null}
-          <MemoScreen />
+          <StorageProvider value={storage}>
+            {engine.journalUnreadable ? <StorageProblemCard /> : <MemoScreen />}
+          </StorageProvider>
         </AwaiProvider>
       </OsdkProvider>
     </OsdkThemeProvider>

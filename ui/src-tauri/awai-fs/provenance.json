@@ -1,0 +1,23 @@
+{
+  "source": "https://github.com/network-awai/awai-fs",
+  "path": "rust",
+  "revision": "2053d21cd90b4a5658a753ed212e05c3ebb14ca6",
+  "files": {
+    "app-store/Cargo.toml": "e16bae8cb23b13086755ce84f3ebc6222ca421ba97c41d6f4b2d2488e34351b9",
+    "app-store/src/backup.rs": "b150058d30e6e9dc7dfe7684bb255c9e30baa7f08d7092bff5706c0f10091e43",
+    "app-store/src/graph.rs": "1c9ed5c9f4f82f5e570c034baf2b31e595bb7b55d138931266d70a329acf56fc",
+    "app-store/src/key.rs": "eef402f53cf46ed385172fea1195a5a68cbe88585a9884b06a2940cdeef960d7",
+    "app-store/src/lib.rs": "1b6eb6bb819b152117fff3c4eb197543f840caad7bb06662381b03ffd64c8059",
+    "app-store/src/session.rs": "e50f814d40cd8449ac9ce36bd01f80187eb6bf88774b4fbcc7614bf91eb7d19c",
+    "app-store/src/store.rs": "979e44dd0ee43918283cbd99ecd620639ac9930ef3386463e8f6fd6c8c3210f5",
+    "app-store/src/wire.rs": "6f4e6bf651d5a5a915896c753a44aab87197febcf7491cf9551524d7fb00287e",
+    "disk-host/Cargo.toml": "15d594f2527bdd1ab4acfc42498eb8658c5c4873464e48d08e48ea99b651e0a9",
+    "disk-host/src/canon.rs": "7377287c69c0966b51df707f48c08e9d3d6d2ca5469181b96ecd22e9d6eecb27",
+    "disk-host/src/control.rs": "92e1c781d9782a4161739099c66842493dcf4ffe3d5290a0de5a0c3e1be7b2ce",
+    "disk-host/src/durable.rs": "d582ebbb1db32ecc6410a5728e24007fa2f44bc09ce9fb835c57be60d91db329",
+    "disk-host/src/ipc.rs": "791296b7548f48e8461974bf4a549d2a8b0e5bbb323233b515f41e3061180742",
+    "disk-host/src/lib.rs": "20f4b5ed5012fbe75df4a4bdf21d0ffc1c297ce5ec1801c27ef3fa8197252c60",
+    "disk-host/src/service.rs": "d4d82a9268f86fb84354488d75264c74e6fcfe1839c98228d047496cc24764bc",
+    "disk-host/src/volume.rs": "46091d26caa4c2a8358e55098fdee557e3705dadd5cd2952740ea17cd40f3529"
+  }
+}

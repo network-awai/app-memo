@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <!-- Cross-app jumps to the other Awai standard apps (codex:awai-apps-ui-osdk). No INTERNET permission. -->
+    <!-- The storage host of Awai Drive keeps the notes (AWAI-4117). Same signer only. -->
+    <uses-permission android:name="network.awai.drive.permission.HOST_IPC" />
     <queries>
         <package android:name="network.awai.yotei" />
         <package android:name="network.awai.renrakusaki" />
