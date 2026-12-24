@@ -7,7 +7,8 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./App.js";
 import { createHost } from "./awai-osdk/host.js";
-import { createMemoEngine, ME } from "./runtime.js";
+import { openJournal } from "./awai-osdk/journal.js";
+import { createMemoEngine, ME, STORAGE_KEY } from "./runtime.js";
 
 const rootEl = document.getElementById("root");
 if (!rootEl) throw new Error("Missing #root mount point");
@@ -17,7 +18,7 @@ const mcpStorage = mcp ? {
   getItem: () => JSON.stringify({ schema: "awai.ontology-journal.v1", entries: [] }),
   setItem: () => {},
 } : globalThis.localStorage;
-const engine = createMemoEngine({ storage: mcpStorage });
+const engine = createMemoEngine(mcp ? { storage: mcpStorage } : await openJournal(STORAGE_KEY, mcpStorage));
 if (mcp) {
   const pending = new Map<string, (message: { jsonrpc?: string; id?: string; method?: string; result?: unknown; error?: { message?: string } }) => void>();
   let nextId = 1;

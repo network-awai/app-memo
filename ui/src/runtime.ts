@@ -13,7 +13,7 @@ export const STORAGE_KEY = "network.awai.memo:ontology-journal";
 /** The person using Memo on this device (an opaque handle). */
 export const ME = "watashi";
 
-export function createMemoEngine(opts: { storage?: EngineConfig["storage"]; now?: () => Date } = {}) {
+export function createMemoEngine(opts: { storage?: EngineConfig["storage"]; saveDurably?: EngineConfig["saveDurably"]; now?: () => Date } = {}) {
   return new LocalOntologyEngine({
     ontologyRid: ONTOLOGY_RID,
     ontologyApiName: ONTOLOGY_API_NAME,
@@ -25,6 +25,7 @@ export function createMemoEngine(opts: { storage?: EngineConfig["storage"]; now?
     runQuery: runQuery as unknown as EngineConfig["runQuery"],
     storageKey: STORAGE_KEY,
     storage: opts.storage,
+    saveDurably: opts.saveDurably,
     now: opts.now,
     describeError,
   });
