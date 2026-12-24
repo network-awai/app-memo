@@ -22,7 +22,7 @@ async function start(answers: Answers) {
   const reload = vi.spyOn(window.location, "reload").mockImplementation(() => undefined);
   const r = renderMemo({ native, journal: await openJournal(STORAGE_KEY, memoryStorage(), native.invoke) });
   // The first load draws the buttons again.
-  await waitFor(() => expect(screen.queryByText("loading")).toBeNull());
+  await waitFor(() => expect(screen.queryByText("読み込んでいます。")).toBeNull());
   return { ...r, reload, called: (command: string) => calls.filter((c) => c[0] === command).map((c) => c[1]) };
 }
 const refuse = (code: string, text: string) => () => { throw `${code}\n${text}`; };

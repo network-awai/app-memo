@@ -36,7 +36,7 @@ const open = (d: Device) => openJournal(STORAGE_KEY, d.local, d.invoke);
 const restart = async (d: Device) => createMemoEngine(await open(d));
 
 /** The buttons are drawn again once the first load is done. */
-const ready = () => waitFor(() => expect(screen.queryByText("loading")).toBeNull());
+const ready = () => waitFor(() => expect(screen.queryByText("読み込んでいます。")).toBeNull());
 const SAVED = ["旅行の持ち物"];
 const saved = (engine: Engine) => engine.view.list("Note").map((n) => n.body);
 const tap = async () => userEvent.click(await screen.findByRole("button", { name: "新しいメモ" }));
