@@ -1,6 +1,7 @@
 // In-process executor for the compiled Maker IR (osdk/ontology.json).
 //
-// Shared by the Awai standard apps. It reads the action types from the IR itself, so the
+// Several Awai standard apps each carry a copy of this executor; it is not a shared package, and
+// other standard apps do not have it. It reads the action types from the IR itself, so the
 // declared parameter types, required flags and allowed values cannot drift from the ontology:
 //   - create actions (addObjectRule)     need a new primary key, unless listed as upserts
 //     (save-style actions that replace the object with the same primary key)
